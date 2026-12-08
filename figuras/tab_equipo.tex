@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\caption{Materials and equipment.}
+\label{tab:equipo}
+\begin{tabular}{@{}p{2.4cm}p{5.4cm}@{}}
+\toprule
+Item & Specification \\
+\midrule
+Chamber silicone & Dragon Skin 10 Medium, Shore 10A, soft \cite{ds_dragonskin} \\
+Base silicone & Dragon Skin 30, Shore 30A, stiffer \cite{ds_dragonskin} \\
+Finger motor & Pololu 6\,V gearmotor, 75:1, with encoder, turning a lead screw \cite{ds_pololu} \\
+Hand controller & ESP32 microcontroller, reads the encoders \cite{ds_esp32} \\
+PWM driver & PCA9685, PWM signals for motor speed \cite{ds_pca9685} \\
+Motor drivers & DRV8833 H-bridges, motor current in both directions \cite{ds_drv8833} \\
+Pressure source & Five proportional regulators sharing one air tank \\
+Pressure reading & Analog pressure gauge read by a webcam \\
+Force sensor & Load cell USX10-H10 under a rigid plate \\
+Data acquisition & PowerLab 8/35, 1 kHz \cite{ds_powerlab} \\
+Analysis & Python (NumPy, pandas, matplotlib) \\
+\bottomrule
+\end{tabular}
+\end{table}

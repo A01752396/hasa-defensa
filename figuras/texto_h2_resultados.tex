@@ -1,0 +1,24 @@
+% Results of the finger identification test. All numbers come from h2_valores.tex, written by analisis_h2.py.
+\input{figuras/h2_valores}%
+All five participants completed the test. Over \HdosN{} valid
+trials, they named the right finger in \HdosX, or \HdosAcc\,\%, against 25\,\%
+by chance. The 95\,\% confidence interval, the range that most likely
+contains the true accuracy, is \HdosLo--\HdosHi\,\%. The probability of
+reaching this result by chance is $p$~\HdosP. Individual accuracies ranged from
+\HdosAccMin{} to \HdosAccMax\,\% (Table~\ref{tab:identificacion}), and the
+median time from the end of each stimulus, with the finger already open, to the
+answer typed by the experimenter was \HdosT\,s. This is not a reaction time. Both errors named a neighbouring finger
+(Fig.~\ref{fig:confusion}). Even the
+lower end of the confidence interval, \HdosLo\,\%, is far above 25\,\%, so
+H2 is \HdosVeredicto.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\columnwidth]{fig_confusion.pdf}
+\caption{Confusion matrix of all 60 valid trials: finger that closed (rows)
+against the finger named (columns). The diagonal holds the correct
+answers.}
+\label{fig:confusion}
+\end{figure}
+
+\input{figuras/tab_identificacion}

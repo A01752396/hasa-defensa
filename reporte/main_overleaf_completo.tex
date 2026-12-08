@@ -1,0 +1,1091 @@
+% =====================================================================
+% HASA - Final report (research stay, Tec de Monterrey / Chiba University)
+% Template: IEEEtran conference (Overleaf: compiler pdfLaTeX, BibTeX)
+% Rubric map: see the comment at the start of every section.
+% =====================================================================
+\documentclass[conference]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{siunitx}
+\usepackage{array}
+\usepackage{placeins}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\textfraction}{0.1}
+\setcounter{topnumber}{3}
+\setcounter{dbltopnumber}{2}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figuras/}}
+\sisetup{per-mode=symbol}
+
+% Temporary marker for text still to be written (remove before submitting)
+\newcommand{\pendiente}[1]{\textcolor{red}{[#1]}}
+
+\begin{document}
+
+% ---------------------------------------------------------------------
+% RUBRIC: Structure (5) - authors with affiliations
+% ---------------------------------------------------------------------
+\title{HASA: Haptic Actuation with Soft Arrays for\\
+Per-Finger Pressure Feedback in a Low-Cost\\
+Transradial Prosthetic Hand}
+
+\author{
+\IEEEauthorblockN{Sergio David Varela Mu\~noz}
+\IEEEauthorblockA{\textit{School of Engineering and Sciences}\\
+\textit{Tecnol\'ogico de Monterrey, Campus Ciudad de M\'exico}\\
+Mexico City, Mexico\\
+A01752396@tec.mx}
+\and
+\IEEEauthorblockN{Pablo Eduardo Aguilera Vargas}
+\IEEEauthorblockA{\textit{School of Engineering and Sciences}\\
+\textit{Tecnol\'ogico de Monterrey, Campus Ciudad de M\'exico}\\
+Mexico City, Mexico\\
+A01659955@tec.mx}
+\and
+\IEEEauthorblockN{Alejandro Santos D\'iaz}
+\IEEEauthorblockA{\textit{Department of Mechatronics, School of Engineering and Sciences}\\
+\textit{Tecnol\'ogico de Monterrey, Campus Ciudad de M\'exico}\\
+Mexico City, Mexico\\
+alejandro.santos@tec.mx}
+\and
+\IEEEauthorblockN{Wenwei Yu}
+\IEEEauthorblockA{\textit{Center for Frontier Medical Engineering}\\
+\textit{Chiba University}\\
+Chiba, Japan\\
+yuwill@faculty.chiba-u.jp}
+}
+
+\maketitle
+
+% ---------------------------------------------------------------------
+% RUBRIC: Abstract (5) - written last (step 8)
+% ---------------------------------------------------------------------
+\begin{abstract}
+The lack of sensory feedback contributes to the abandonment of
+myoelectric prostheses. This work presents a low-cost transradial
+prosthetic hand prototype with four fingers and no thumb, and a band of
+five pneumatic chambers that presses the upper arm. Each chamber inflates
+as its finger closes, measured by the encoders of the hand. Both were
+designed with the method of Pahl and Beitz. The first hypothesis states
+that one calibration equation per chamber is enough to drive the band.
+Every chamber was measured seven times on an automated bench that reads
+the real pressure with a camera. A straight line described every chamber,
+with 0.43--0.57\,N/kPa and 17--21\,N at 45\,kPa, and all its errors
+stayed below the smallest pressure change a person can feel, so the first
+hypothesis was accepted.
+The second hypothesis states that a person can tell which finger closed.
+It was supported in a pilot test with five laboratory members, who named the right
+finger without looking in 58 of 60 trials, 97\,\% against 25\,\% by
+chance.
+These results set the basis for a formal user evaluation.
+\end{abstract}
+
+\begin{IEEEkeywords}
+soft pneumatic actuator, multichannel haptic feedback, sensory substitution,
+pressure--force characterization, just-noticeable difference, transradial
+prosthesis
+\end{IEEEkeywords}
+
+% ---------------------------------------------------------------------
+% RUBRIC: Introduction (10) - background with data and citations,
+% problem statement, explicit difference with previous work
+% ---------------------------------------------------------------------
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{Background}
+In 2017, 57.7 million people worldwide lived with a traumatic limb
+amputation, about one fifth of them with the loss of one upper
+limb~\cite{mcdonald2021}. International standards call for affordable
+prosthetic services~\cite{who2017}. In Mexico, the national statistics
+institute (INEGI) reports about 780\,000 people with an amputation. Most
+amputations are of the lower limb and caused by diabetes, and there are more
+than 27\,000 new amputations per year. Public and charitable providers produce fewer than 1500
+prostheses per year, and only one in ten amputees completes
+rehabilitation~\cite{anmm2015}.
+
+Upper-limb prostheses are often abandoned~\cite{biddiss2007poi}. In a
+survey of 242 users, 39\,\% of myoelectric users rejected their prosthesis.
+Reduced weight was the top design priority, lower cost was among the top
+five, and the lack of sensory feedback was a priority for users of electric
+prostheses~\cite{biddiss2007dart}. Commercial upper-limb
+prostheses cost 4000 to 75\,000~USD~\cite{ku2019}, and advanced
+ones 10\,000 to 20\,000~USD~\cite{mendez2021}. Low-cost
+3D-printed prostheses exist~\cite{tenkate2017,ku2019}, but there is little
+evidence of their durability and function~\cite{tenkate2017}, and, like
+most commercial devices, they give no sensation back to the user.
+
+\subsection{Justification}
+Prosthesis users would benefit from sensory feedback, whatever the device
+or the level of amputation~\cite{cordella2016}. Without it, the user has no
+sensory connection with the hand. The band of this work is meant as a
+bridge to give part of that sensation back. With feedback, the difference
+can be large: in a grasping task
+with several feedback channels, success reached 90.6\,\% with haptic
+feedback and vision, against 21.9\,\% with vision alone~\cite{abd2022}.
+Feedback through the skin is the option that fits a low-cost prosthesis,
+because neural interfaces are invasive and require surgery~\cite{raspopovic2021,sensinger2020}.
+
+This work, Haptic Actuation with Soft Arrays (HASA), is part of a project
+to provide a low-cost transradial prosthesis to one user, a man with a
+left transradial amputation. In a requirements survey at the start of the
+project, not published, he ranked function first and weight second. The
+requirement taken from this case is information for each finger delivered
+to the skin of the arm, adding little weight and cost.
+
+\subsection{Problem Statement}
+Soft pneumatic chambers can press the skin gently and at low
+cost~\cite{huaroto2019,scherer2025}. To use one chamber per finger, the
+force of each chamber must be known at every pressure, and the user must
+be able to tell which chamber is pressing. This work therefore asks two
+questions: whether a simple calibration is able to describe every chamber of a
+five-chamber band with errors the skin cannot feel, and whether a user can
+tell which finger is being closed from the band alone. The objective of this work
+is to build a five-chamber band driven by the fingers of a low-cost
+prosthetic hand prototype, and to answer both questions through experiments.
+
+\subsection{Related Work and Contribution of This Work}
+Several devices already press the skin to give feedback from a
+prosthesis: passive air bulbs~\cite{antfolk2012}, silicone and inflatable
+chambers~\cite{huaroto2019,scherer2025}, pneumatic
+armbands~\cite{abd2022}, and small motors that press the upper
+arm~\cite{berkovic2022,casini2015}. Electrotactile arrays can reach more
+sites of the skin, but they use electrical stimulation instead of
+pressure~\cite{dosen2017}. Table~\ref{tab:comparacion} shows what is
+missing: single-chamber studies report the force of one actuator,
+and multi-site devices report perception or task results without
+calibrating the force of each channel.
+
+The laboratory where this work was done has studied the same problem with
+myoelectric control and electrical feedback~\cite{arieta2005}, auditory
+feedback~\cite{gonzalez2012}, soft pneumatic
+actuators~\cite{kokubu2024,tortos2026} and, in the work of Sekine et
+al., a watchband-type device for feedback of the grasp force, worn on the
+wrist~\cite{sekine2018robomec,sekine2019} or the ankle~\cite{sekine2020}~\cite{sekine2018robomec,sekine2019,sekine2020}. This work extends
+that last line to five chambers, one per finger.
+
+Unlike previous work, this work calibrates the force of every chamber of
+the band and drives each chamber from the closure of its finger, measured
+by the encoders of the hand, without fingertip sensors. The contributions
+are:
+\begin{enumerate}
+\item A prosthetic hand prototype with four fingers, each driven by a lead
+screw whose motor encoder measures the closure of the finger, and a
+five-chamber band cast in three moulds. The thumb is outside the scope of
+this work.
+\item An automated bench that reads the real pressure with a camera and
+corrects it.
+\item The force--pressure characterization of every chamber, tested
+against the smallest pressure change a person can feel (first hypothesis, H1).
+\item A bridge from finger closure to chamber pressure, with a pilot test of
+finger identification (second hypothesis, H2) in five participants.
+\end{enumerate}
+Section~\ref{sec:decisiones} explains the design decisions behind these
+contributions and what each one changed.
+
+\begin{table*}[t]
+\centering
+\caption{Non-invasive feedback devices for upper-limb prostheses compared with this work.}
+\label{tab:comparacion}
+\begin{tabular}{@{}p{2.3cm}p{3.4cm}cp{2.6cm}p{3.4cm}p{3.3cm}@{}}
+\toprule
+Work & Actuator & Sites & Driven by & Force characterization & Perception result \\
+\midrule
+Antfolk \emph{et al.} \cite{antfolk2012} & Passive air-coupled silicone bulbs & 3 & Fingertip contact & Not reported & 96\,\% localization (amputees) \\
+Huaroto \emph{et al.} \cite{huaroto2019} & Silicone chamber (Dragon Skin 30 or RTV-1520) & 1 & Pressure command & One actuator: 12.5 N at 70 kPa & Small-sample pilot \\
+Sekine \emph{et al.} \cite{sekine2018robomec,sekine2019} & Printed elastomer watchband & 1 (wrist) & Preset pressure levels & One actuator: about 15 N at 600 kPa & 97.2\,\% (3 levels), 71.1\,\% (5 levels), $n=3$ \\
+Dosen \emph{et al.} \cite{dosen2017} & Electrotactile pads & 16 & Grasp force & Not applicable & 87\,\% level recognition (mixed coding) \\
+Abd \emph{et al.} \cite{abd2022} & Pneumatic armband & 3 & Fingertip sensors & Not reported per channel & Grasp success 90.6\,\% (haptic + vision) vs. 21.9\,\% (vision only) \\
+Berkovic \emph{et al.} \cite{berkovic2022} & Servo and vibration modules & 5 & Finger contact & Displacement only & Finger accuracy 0.72--0.86 \\
+Scherer \emph{et al.} \cite{scherer2025} & Inflatable thermoplastic polyurethane (TPU) actuator & 1 & Pressure command & One actuator: 28 N at 60 kPa & JND 7.0 kPa (forearm) \\
+\textbf{This work} & \textbf{Cast silicone band, 5 chambers} & \textbf{5} & \textbf{Finger closure (encoder)} & \textbf{Every chamber, 7 runs: 17--21 N at 45 kPa} & \textbf{Finger identification (Section~\ref{sec:h2res})} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% ---------------------------------------------------------------------
+% RUBRIC: Methodology (15) - theoretical framework
+% ---------------------------------------------------------------------
+\section{Theoretical Framework}
+\label{sec:theory}
+
+\subsection{Blocked Force of a Pneumatic Chamber}
+A soft chamber pressed against a fixed surface delivers its \emph{blocked
+force}, the usual measure for soft haptic
+actuators~\cite{huaroto2019,scherer2025}. If the contact area between the
+inflated wall and the surface were constant, the force would grow in
+proportion to the pressure:
+\begin{equation}
+F = k\,P + b,
+\label{eq:lineal}
+\end{equation}
+where $F$ is the blocked force in N measured by the load cell, $P$ the
+pressure in the chamber in kPa, $k$ the slope in N/kPa, equal to the
+contact area (1\,N/kPa = 10\,cm$^2$), and $b$ the force at zero pressure
+in N. It is the equation of a straight line, $y = mx + b$, and $k$ and $b$
+are found for each chamber by fitting a line to the measured points by
+least squares. The term $b$ exists because the plate already presses the chamber when it is
+mounted and the chamber does not empty completely.
+
+In practice, silicone is a nonlinear (hyperelastic)
+material~\cite{marechal2021}, and the wall stretches as the pressure rises,
+so the contact area changes and the curve can bend away from a straight
+line. New silicone also softens during its
+first inflations~\cite{mullins1969,diani2009}, which is why the chambers are inflated several times before measuring.
+Finally, the force while deflating differs from the force while inflating
+at the same pressure, which is known as hysteresis.
+Equation~\eqref{eq:lineal} is therefore a model to test, and H1 asks
+whether its errors are small enough for the user not to notice them.
+
+\subsection{Pressure Perception on the Arm}
+Steady pressure on the skin is detected mainly by slowly adapting type~I
+mechanoreceptors, skin receptors that keep responding while the pressure
+lasts~\cite{lederman2009}. Pressing the arm to report the grasp moves the
+feedback to another part of the body, a form of sensory
+substitution~\cite{bachyrita2003}, but it keeps the same kind of stimulus,
+pressure for grasp force. This is called modality-matched
+feedback~\cite{antfolk2013,stephensfripp2018}.
+The smallest pressure change a person can notice is the just-noticeable
+difference (JND). By Weber's law, the JND is a fixed fraction $W$ of the
+pressure already felt, $\Delta P = W\,P$~\cite{scherer2025}. Scherer
+\emph{et al.} measured a JND of 7.0\,kPa at 35\,kPa on the forearm of 14
+people, and of 7.7\,kPa on the residual limb of three
+amputees~\cite{scherer2025}, which gives $W = 0.20$ and $0.22$. In other
+words, at 35\,kPa a change of about 7\,kPa is needed to be noticed. This
+work uses $W = 0.20$, the smaller of the two, because a smaller JND is
+harder for the band to meet, so it is the stricter choice. The smallest
+change felt is then 20\,\% of the pressure.
+
+The band is worn on the upper arm, over the biceps, because the socket
+of the prosthesis covers the forearm. The spatial acuity of touch
+on the hairy skin of the arm decreases from the hand towards the
+shoulder~\cite{mancini2014}. If
+pressure follows the same trend, the JND over the biceps is equal to or
+larger than on the forearm, and $W = 0.20$ is the stricter choice. No
+study was found that measures the pressure JND on the upper arm. For
+vibration, the Weber fraction stays at about 20\,\% from the forearm to the
+upper arm and shoulder~\cite{pardo2022}, which supports using the same
+fraction over the biceps. This, and the use of the same fraction at every pressure, were not
+tested here.
+
+For safety, the band applies at most 25\,kPa. This is about 14 times
+below the lowest median pain threshold reported in~\cite{tomschi2025},
+355\,kPa on the forehead. That study measured five sites (ankle, knee,
+elbow, sternum and forehead) in 407 healthy men, and the forehead was the
+most sensitive of them. It did not measure the upper arm.
+
+\subsection{Measurement Uncertainty}
+Each chamber was measured seven times, and its uncertainty was estimated
+from how much the results changed from one run to the
+next~\cite{gum2008}. The accuracy stated by the makers of the instruments
+was not added to it. Three values show how far a chamber is from
+Equation~\eqref{eq:lineal}. Repeatability is the variation of the slope $k$
+between runs. Nonlinearity is how much the curve bends: the largest gap
+between the average inflating curve and the straight line fitted to it. Hysteresis is the largest difference
+between the inflating and deflating curves at the same pressure. Each force
+error is divided by $k$ to express it in kPa and compared with the JND,
+$0.20\,P$.
+
+In the perception test, answering at random among four fingers gives
+25\,\% correct answers, the chance level. A binomial test gives the
+probability of obtaining the observed result by chance, and the Clopper--Pearson method gives the range that likely
+contains the true accuracy, the 95\,\% confidence
+interval~\cite{clopper1934}.
+
+% ---------------------------------------------------------------------
+% RUBRIC: Methodology (15) - hypothesis, experiments, analysis
+% ---------------------------------------------------------------------
+\section{Methodology}
+\label{sec:method}
+
+The hand and the band were designed with the method of Pahl and
+Beitz~\cite{pahl2007}. This method lowers the risk of the next steps: a
+principle is checked before it is built, and a design is checked before
+its details are fixed (Table~\ref{tab:diseno}). The prototype was then
+tested with two hypotheses.
+
+\begin{table*}[t]
+\centering
+\caption{Design phases following Pahl and Beitz~\cite{pahl2007}.}
+\label{tab:diseno}
+\begin{tabular}{@{}L{2.6cm}L{5.6cm}L{5.6cm}L{3.0cm}@{}}
+\toprule
+Phase & Hand & Band & Verification \\
+\midrule
+Task clarification & User survey: function first, weight second & Information for each finger on the skin of the arm, light and low-cost & Requirement list \\
+Conceptual design & Gearmotor bench. Four fingers in a flat array to check the linkage with lead screw and nut & One chamber cast in a three-part mould. Force test on a manual bench & Function of the principle \\
+Final design (embodiment) & Finger lengths and metacarpal angles of the user's sound hand. Palm that holds the four gearmotors & Five chambers in one strip, one per finger, cast in three moulds: base with strap, joining layer and chambers. Seams sealed with Dragon Skin 30 & Assembly and fit \\
+Detail design & Reduced joint play & Dragon Skin 10 chambers on a Dragon Skin 30 base. 2\,mm wall. 45\,kPa on the bench, 25\,kPa on the arm & H1 on the bench, H2 with users \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Hypotheses}
+\label{sec:hyp}
+\textbf{H1 (band).} One calibration equation per chamber is enough to
+drive the band with errors smaller than the smallest pressure change a
+person can feel.
+
+\textbf{H2 (system).} Through the band, a person can tell without looking
+which finger of the hand closed more often than by chance (25\,\%).
+
+\subsection{Hand}
+The hand has four fingers: index, middle, ring and little. The thumb was
+left out of the scope of this work. Each finger is a four-bar linkage
+moved by a lead screw and a nut (Fig.~\ref{fig:cad}d), a concept from an
+earlier phase of the project. A 75:1 gearmotor with a magnetic encoder
+turns the screw~\cite{ds_pololu}. An ESP32
+microcontroller~\cite{ds_esp32} reads the encoders and decides how each
+finger must move. A PCA9685 board~\cite{ds_pca9685} turns these commands
+into pulse-width modulation (PWM) signals, which set the speed of each
+motor, and DRV8833 H-bridge drivers~\cite{ds_drv8833} deliver the motor
+current in both directions, to close and open the finger. With this loop,
+each finger moves to the desired position.
+
+In the conceptual phase, the gearmotors were first compared on a bench for
+start-up threshold, speed and simultaneous operation. The four fingers
+were then tested in a flat array, without the angles of a real palm, to
+check the linkage (Fig.~\ref{fig:mano}a).
+
+For the final design, the finger lengths and the angles between the
+metacarpals were taken from the user's sound right hand, estimated from
+scaled photographs and checked with a caliper. The middle finger measures
+87.8\,mm from the knuckle to the tip, and the index, ring and little
+fingers measure 0.84, 0.93 and 0.71 of that length. The angles between
+the metacarpals of neighbouring fingers are 10.9$^\circ$, 8.6$^\circ$ and 12.7$^\circ$.
+The computer-aided design (CAD) model of the left hand was built from
+these mirrored values, and its middle finger is 1.3\,\% longer than the
+measured one, for a better visual fit. The palm was redesigned to hold the four gearmotors
+(Fig.~\ref{fig:cad}a--c and Fig.~\ref{fig:mano}b,c).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{render_mano.jpg}
+\caption{Rendered CAD model of the left hand. (a) Isometric view. (b) Front
+view. (c) Back view. (d) Finger mechanism: gearmotor, lead screw, nut and
+linkage.}
+\label{fig:cad}
+\end{figure*}
+
+In the detail phase, the play of the joints was reduced. The parts were
+3D-printed only for prototyping, and the final device is not meant to be
+made of printed plastic.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{foto_mano.jpg}
+\caption{Hand. (a) Conceptual phase: four fingers in a flat array. (b)
+Final hand, front view. (c) Back view.}
+\label{fig:mano}
+\end{figure}
+
+\subsection{Five-Chamber Band}
+In the conceptual phase, single chambers were cast in a three-part printed
+mould and tested on a manual bench, with the pressure set by hand and read
+by eye on a gauge with 10\,kPa divisions. The force grew with pressure,
+but reading the gauge by eye was too coarse to calibrate the chamber. This
+led to the automated bench of Section~\ref{sec:banco}. The mould went
+through several versions until the chamber wall reached 2\,mm
+(Fig.~\ref{fig:camara}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{foto_camara.jpg}
+\caption{Band. (a) CAD of the three-part mould. (b) Single chamber cast
+from mould version 13. (c) Five-chamber band, one tube per chamber.}
+\label{fig:camara}
+\end{figure}
+
+For the final design, the band mould repeats this cavity five times in one
+strip, one chamber per finger (Fig.~\ref{fig:camara}c). Each chamber keeps
+the size of the single chamber. The band was cast in three moulds: a base
+that holds the strap, a middle layer that joins the base to
+the chambers, and the layer with the five chambers. The chambers are cast in a soft silicone,
+Dragon Skin 10, on a base of a stiffer one, Dragon Skin
+30~\cite{ds_dragonskin} (Table~\ref{tab:equipo}). A layer of Dragon Skin 30 cast
+over the seam seals each chamber. Three chambers sealed at the first
+attempt, and the other two were reopened and resealed. The tube port broke
+above 60\,kPa, so the bench limit was set at 45\,kPa. On the arm, the band
+is limited to 25\,kPa, with a software limit of 30\,kPa. Higher pressures
+were not used on the arm because the regulator does not always give the
+set pressure (Table~\ref{tab:fuente}), and a pressure peak could break a
+chamber. It is worn on the
+left upper arm, over the biceps.
+
+\begin{table}[t]
+\centering
+\caption{Materials and equipment.}
+\label{tab:equipo}
+\begin{tabular}{@{}p{2.4cm}p{5.4cm}@{}}
+\toprule
+Item & Specification \\
+\midrule
+Chamber silicone & Dragon Skin 10 Medium, Shore 10A, soft \cite{ds_dragonskin} \\
+Base silicone & Dragon Skin 30, Shore 30A, stiffer \cite{ds_dragonskin} \\
+Finger motor & Pololu 6\,V gearmotor, 75:1, with encoder, turning a lead screw \cite{ds_pololu} \\
+Hand controller & ESP32 microcontroller, reads the encoders \cite{ds_esp32} \\
+PWM driver & PCA9685, PWM signals for motor speed \cite{ds_pca9685} \\
+Motor drivers & DRV8833 H-bridges, motor current in both directions \cite{ds_drv8833} \\
+Pressure source & Five proportional regulators sharing one air tank \\
+Pressure reading & Analog pressure gauge read by a webcam \\
+Force sensor & Load cell USX10-H10 under a rigid plate \\
+Data acquisition & PowerLab 8/35, 1 kHz \cite{ds_powerlab} \\
+Analysis & Python (NumPy, pandas, matplotlib) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table*}[t]
+\centering
+\caption{Problems of the pressure source and the mounting, and how each was handled.}
+\label{tab:fuente}
+\begin{tabular}{@{}cL{3.3cm}L{3.6cm}L{4.6cm}L{3.6cm}@{}}
+\toprule
+No. & Problem & Size & What was done & Effect left on the results \\
+\midrule
+1 & Regulator does not give the set pressure & about $\pm$2 kPa & A camera reads the real pressure and the program corrects the setting & 0.23 kPa on average (max. 0.83 kPa) \\
+2 & Compressor refilling the tank & every 48--52 s, for 5--6 s. Force shakes 0.6--1.9 N & Refill seconds removed from each step (31\,\% of the recorded time). 65 of the 525 steps (12\,\%) marked for having too little clean data & Without the marked steps, $k$ changes $\leq$ 2.5\,\% and the force at 45 kPa, $F_{45}$, $\leq$ 0.06 N \\
+3 & Air left in the chamber at 0 kPa (the module cannot empty it) & up to 6 kPa. Zero moves $-0.55$ to $+0.87$ N & Each run shifted so its zero matches the median of the seven runs & Slope unchanged (varies 0.7--1.3\,\%) \\
+4 & Chamber 4 mounted pressed harder & +1.15 N & Curve lowered by 1.15 N & Reported as an estimate \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Automated Characterization Bench}
+\label{sec:banco}
+The chamber pushes against a fixed, levelled plate on a load cell,
+USX10-H10, which measures its blocked force, the same kind of test used
+in~\cite{huaroto2019}. A data
+acquisition system, PowerLab 8/35 by ADInstruments, records this force at
+1\,kHz~\cite{ds_powerlab} (Fig.~\ref{fig:banco}). The pressure comes from a
+five-channel module with one proportional regulator per output and a
+shared air tank.
+
+The regulators do not give exactly the pressure they are set to. At low
+pressure they do not respond, and the same setting gives a few kPa more or
+less depending on whether the pressure is rising or falling. A webcam
+therefore reads the pressure gauge, and the program adjusts the setting
+until the gauge shows the target. This camera reading is also the pressure
+used in the analysis. Each pressure step starts after a compressor refill,
+so every step begins with the same tank pressure. A custom Python program
+runs the whole protocol, saves one file per run and computes the results.
+Table~\ref{tab:fuente} lists the problems of the pressure source and how
+each was handled.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{foto_banco.jpg}
+\caption{Automated characterization bench. (a) General view. (b) Webcam in
+front of the pressure gauge. (c) Chamber on the load cell. (d) Bench
+program.}
+\label{fig:banco}
+\end{figure}
+
+\subsection{Characterization Protocol and Analysis}
+The five chambers followed the same protocol (Table~\ref{tab:protocolo}),
+one at a time and always on the output with the gauge and camera. The test
+of H1 has 35 runs, seven per chamber, with about 8.4\,h of recording and
+525 pressure steps.
+
+\begin{table}[!ht]
+\centering
+\caption{Characterization protocol, run in this order on each chamber.}
+\label{tab:protocolo}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lL{1.5cm}L{4.0cm}L{1.4cm}@{}}
+\toprule
+Block & Name & What is done & Duration \\
+\midrule
+B1 & Leak check & Chamber held at 45 kPa. A drop in force reveals a leak. & 60 s \\
+B2 & Pre-cycling & Pressure raised from 0 to 45 kPa and lowered back, 5 times, to soften the new silicone. Not analysed. & 5 $\times$ 30 s \\
+B3 & Loading and unloading & Pressure raised from 10 to 45 kPa and lowered back to 10 kPa in 5 kPa steps (15 steps). Each step starts after a compressor refill. Repeated 7 times. & 7 $\times$ about 14 min \\
+B4 & Holding check & Chamber held at 30 kPa. & 120 s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The force of each step is the mean of all its samples, which averages out
+the noise of the load cell, without the seconds disturbed by a compressor
+refill. It is plotted against the pressure read by the camera,
+not against the set pressure, so the remaining pressure error does not
+bias the slope. For each run, a straight line, Equation~\eqref{eq:lineal},
+is fitted to the inflating branch. The slope $k$ is reported as the mean
+of the seven runs, and its repeatability as their coefficient of
+variation.
+
+Because the module cannot empty the chambers, some air stays inside at
+0\,kPa and moves the intercept $b$ from run to run. Each run is therefore
+shifted so that its intercept matches the median of the seven runs. This
+moves the whole line up or down, so the slope does not change. Chamber~4 was mounted pressed harder than the
+others, and its curve was lowered by 1.15\,N, the difference between its
+median intercept and the mean of the other four. This correction is an
+estimate. Hysteresis is the largest difference between the mean deflating
+and inflating curves at the same pressure. Nonlinearity is the largest
+distance between the mean inflating curve and its fitted line, divided by
+the force at 45\,kPa.
+
+H1 is accepted if, in every chamber and at every step from 10 to
+40\,kPa, four errors stay below the JND, $0.20\,P$. The four errors are
+the hysteresis, the nonlinearity, the standard deviation of the force
+across the seven runs, and the pressure error of the bench. At 45\,kPa the
+curve starts to turn back, so there is no hysteresis to compare. Each
+force error is converted to kPa by dividing it by $k$. No standard sets
+how small these errors must be to call an actuator linear. Here, the
+calibration equation is considered good enough when its errors are too
+small to be felt.
+
+The four errors act on the same chamber at the same time, so the person
+feels their total, not each one alone. As a further check, they were also
+added together in each chamber in two ways. Because they come from
+independent sources, they rarely reach their maximum at the same time, so
+their total is estimated as the square root of the sum of their squares
+(RSS), the usual rule for uncorrelated uncertainties~\cite{gum2008}. The worst case is their plain sum, as if all
+four reached their maximum in the same direction at once.
+
+\subsection{Bridge from Finger Closure to Chamber Pressure}
+A custom program reads the position of each finger from its encoder, turns
+it into a closure $c$ between 0, open, and 1, closed, and sets the
+pressure of that finger's chamber to
+\begin{equation}
+P = 25\,\mathrm{kPa} \cdot c .
+\label{eq:puente}
+\end{equation}
+The index, middle, ring and little fingers use outputs 5, 4, 3 and 1 of the
+pressure module. Output 2 is not used because its regulator gives less
+pressure than it is set to. All fingers use the same equation, so the
+chambers receive equal pressures, not equal forces. Equal forces would need
+the calibration of each chamber from H1, which was not applied in this
+first test. The band is driven only by the hand, without sensors on the
+fingertips (Fig.~\ref{fig:montaje}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{foto_montaje.jpg}
+\caption{Hand--band setup. (a) Complete system: (1) hand, (2) hand
+controller, (3) five-channel pressure module, (4) five-chamber band,
+(5) pressure gauge and (6) test interface. (b) Band on the upper arm.}
+\label{fig:montaje}
+\end{figure*}
+
+\FloatBarrier
+\subsection{Finger Identification Test}
+H2 was tested with five members of the laboratory, one session each,
+identified only by a code. Two of them already knew the system.
+All gave verbal informed consent. The test is non-invasive, uses at most
+25\,kPa, far below the pain threshold~\cite{tomschi2025}, and records no
+personal data. It was not reviewed by an ethics committee, so it is
+reported as a pilot test, and a formal user evaluation would need that approval.
+
+The test was run with a custom test interface and followed five steps.
+\begin{enumerate}
+\item \emph{Setup.} The band was worn over the left biceps. The hand
+stayed in the participant's view, so it was hidden only by closing the
+eyes during the test.
+\item \emph{Familiarization.} With the eyes open, the fingers were closed
+from index to little while their names appeared on the screen. This
+round could be repeated until the participant was ready.
+\item \emph{Test.} With the eyes closed, each finger was closed three
+times, 12 trials in total, in three blocks of four. Each block had every
+finger once in random order, and no finger appeared twice in a row in the
+planned order. Participants were not told about this rule. In each trial, one finger
+closed to 90\,\%, about 22\,kPa in its chamber, stayed closed for 1.5\,s
+and opened. 90\,\% was used instead of 100\,\% because the index finger could jam
+at the end of its stroke.
+\item \emph{Answer.} After each trial, the participant named the finger or
+answered ``nothing'', and could ask for the trial to be repeated. If a refill started during a trial,
+the trial was marked invalid and repeated at the end, which could place the
+same finger twice in a row.
+\item \emph{Rating.} With the eyes open, the participant rated the comfort
+of the band and how clearly the fingers could be told apart, both from 1,
+worst, to 5, best.
+\end{enumerate}
+
+The share of correct answers was compared with chance, 25\,\%, for each
+participant and for all trials together. A binomial test gives the
+probability of getting that many correct answers by chance. The 95\,\%
+confidence interval, the range that most likely contains the true share of
+correct answers, was computed with the exact Clopper--Pearson
+method~\cite{clopper1934}. H2 is accepted if the lower end of the interval
+for all trials together is above 25\,\%. A confusion matrix, a table of the
+finger that closed against the finger that was named, shows whether the
+errors happen between neighbouring fingers.
+
+% ---------------------------------------------------------------------
+% RUBRIC: Results (20) - tables and figures with full captions
+% ---------------------------------------------------------------------
+\section{Results}
+\label{sec:results}
+
+\subsection{Conceptual Verification}
+\label{sec:concepto}
+The single-chamber prototypes confirmed the principle. Four chambers were
+cast and three sealed. On the manual bench, the three sealed chambers
+followed a straight line between 10 and 45\,kPa, with slopes of
+0.30--0.35\,N/kPa and a contact area of 3.0--3.5\,cm$^2$. Each run
+followed a straight line with $R^2 = 0.992$--$0.999$, and one line for all
+runs together gave $R^2 = 0.972$ over 56 pressure steps. Their largest hysteresis was 1.2--1.4\,N.
+One chamber taken to failure stayed linear up to 55\,kPa and broke above
+60\,kPa at the tube junction, while the wall and the seam stayed intact.
+This set the working limit of 45\,kPa. On the hand side, the index finger
+moved its nut over 17.6\,mm at about 12\,mm/s under position control,
+which validated the linkage before the palm was built.
+
+\subsection{Pressure Control of the Bench}
+From here on, the results come from the automated bench and the
+five-chamber band. With the camera, the mean pressure of each step was 0.23\,kPa away from
+its target on average, 0.21--0.27\,kPa per chamber and 0.83\,kPa at most,
+against about $\pm$2\,kPa with the regulators alone
+(Table~\ref{tab:fuente}). Fig.~\ref{fig:control} shows one complete run:
+the pressure settles on every step within a few seconds, both while
+inflating and while deflating.
+
+Every 48--52\,s the compressor refilled the tank and shook the force for a
+few seconds. Those seconds were left out of the average of each step. In
+65 of the 525 steps too little undisturbed time was left, so these steps
+were marked as less reliable. Leaving them out changes the slope $k$ by at
+most 2.5\,\% and the force at 45\,kPa by at most 0.06\,N, so the results
+do not depend on them. In the leak and holding checks, blocks B1 and B4,
+all five chambers held their target pressure and none lost its seal.
+Because the regulator keeps feeding air, these checks detect a broken seal
+but not a slow leak.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_control_presion.pdf}
+\caption{Pressure during one run of chamber 3: target pressure (red) and
+pressure read by the camera (blue).}
+\label{fig:control}
+\end{figure}
+
+\subsection{Force--Pressure Response of the Five Chambers}
+All five chambers completed the protocol. The force follows a straight
+line in every chamber (Fig.~\ref{fig:fuerza}a), with a nonlinearity of
+1.9--3.9\,\% of the force at 45\,kPa (Table~\ref{tab:resultados}). The
+slope is the most repeatable value and varies only 0.7--1.3\,\% between
+the seven runs of each chamber. The force at 45\,kPa has a standard deviation of 0.13--0.53\,N over
+the seven runs. In chambers~2 and~3, the
+first run gave 0.5--1\,N more force than the following runs.
+
+The force at 45\,kPa differs between chambers
+(Fig.~\ref{fig:fuerza}b). The center chamber pushes hardest, 21.0\,N, and
+the edge chambers push least, 19.4\,N in chamber~1 and 17.0\,N in
+chamber~5. Chamber~5 also has the lowest slope, 0.43\,N/kPa. This may come
+from the position of each chamber in the band or from differences in
+casting. The cause was not studied.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_fuerza_presion.pdf}
+\caption{Force--pressure response of the five chambers. (a) Force while
+inflating, mean of seven runs. (b) Force at 45\,kPa by position in the
+band.}
+\label{fig:fuerza}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{Characterization of the five chambers. $F_{45}$: force at 45\,kPa, mean $\pm$ standard deviation of seven runs.}
+\label{tab:resultados}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}clccccc@{}}
+\toprule
+Ch. & Position & $k$ & $k$ var. & $F_{45}$ & Nonlin. & Hyst. \\
+ & & (N/kPa) & (\%) & (N) & (\%) & (N) \\
+\midrule
+1 & edge & 0.519 & 1.1 & 19.4 $\pm$ 0.24 & 1.9 & 1.52 \\
+2 & inner & 0.540 & 0.8 & 19.8 $\pm$ 0.28 & 2.7 & 1.50 \\
+3 & center & 0.569 & 1.3 & 21.0 $\pm$ 0.53 & 3.9 & 1.59 \\
+4 & inner & 0.531 & 1.3 & 20.1 $\pm$ 0.43 & 3.3 & 1.31 \\
+5 & edge & 0.428 & 0.7 & 17.0 $\pm$ 0.13 & 2.6 & 1.32 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Hysteresis and Test of H1}
+At the same pressure, every chamber pushes less while deflating than while
+inflating (Fig.~\ref{fig:histeresis}). The largest difference is
+1.31--1.59\,N, or at most 3.1\,kPa of equivalent pressure, in chamber~5 at
+30\,kPa. In kPa, the hysteresis stays almost constant above 15\,kPa, while
+the smallest change felt grows with pressure (Fig.~\ref{fig:histeresis},
+last panel).
+
+Table~\ref{tab:errores} compares, at each pressure, the largest error of
+the five chambers with the smallest change felt. Its last three rows
+divide an error by the smallest change felt, so a value below 1 means that
+the error cannot be felt. The margin is smallest at 10\,kPa, where the
+nonlinearity reaches 1.6\,kPa against 2.0\,kPa, because the chamber has
+only just started to press on the plate. The standard
+deviation across the seven runs, at most 0.73\,kPa, and the bench pressure error, 0.23\,kPa, are
+smaller.
+
+This means that every error stays below the smallest change felt, at every
+pressure and in every chamber. H1 is accepted: one calibration equation
+per chamber, $F = kP + b$, with its own $k$ and $b$, is enough to drive the
+band. This means that the band gives correct pressure feedback. A person cannot feel the
+difference between the force that each chamber gives and the force that
+its equation predicts.
+
+The result also holds when the four errors are combined. The combined
+error (RSS) stays below the smallest change felt in every chamber, with
+the least margin at 10\,kPa (0.86, chamber~3). Even in the worst case,
+with the four errors added, it stays below from 15\,kPa up and exceeds it
+only at 10\,kPa, in three of the five chambers. Two conditions limit this
+result. The smallest change felt comes from the
+forearm~\cite{scherer2025}, and the force was measured against a rigid
+plate, not on skin.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_histeresis.pdf}
+\caption{Hysteresis of the five chambers. First five panels: force while
+inflating (blue) and deflating (red). Last panel: hysteresis of each
+chamber against the smallest change felt (black line).}
+\label{fig:histeresis}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{Largest errors of the band against the smallest change felt (kPa).}
+\label{tab:errores}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Pressure (kPa) & 10 & 15 & 20 & 25 & 30 & 35 & 40 \\
+\midrule
+Smallest change felt ($0.20\,P$) & 2.0 & 3.0 & 4.0 & 5.0 & 6.0 & 7.0 & 8.0 \\
+Hysteresis & 0.84 & 2.2 & 2.3 & 2.5 & 3.1 & 2.9 & 2.4 \\
+Nonlinearity & 1.6 & 0.33 & 0.87 & 1.1 & 0.73 & 0.34 & 0.35 \\
+SD across the 7 runs & 0.36 & 0.40 & 0.32 & 0.34 & 0.55 & 0.57 & 0.73 \\
+Bench pressure error & 0.23 & 0.23 & 0.23 & 0.23 & 0.23 & 0.23 & 0.23 \\
+\midrule
+Largest error $\div$ change felt & 0.78 & 0.73 & 0.58 & 0.50 & 0.51 & 0.42 & 0.30 \\
+RSS of errors $\div$ change felt & 0.86 & 0.74 & 0.63 & 0.54 & 0.52 & 0.43 & 0.31 \\
+Sum of errors $\div$ change felt & 1.35 & 0.98 & 0.93 & 0.81 & 0.69 & 0.55 & 0.40 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Hand and Hand--Band Loop}
+The four fingers open and close in the embodied palm. Over 15--21 cycles
+per finger, closing from 10 to 90\,\% took 0.69--0.72\,s, and opening took
+0.60--0.69\,s. Two problems appeared. The available metal lead screws have
+an irregular thread and a smooth 2\,mm end, so the nut stops before the
+end of its stroke, and the index nut jammed once for about 78\,s. The
+screws are also glued to the motor shafts, which can loosen after repeated
+stalls. For these reasons the fingers were closed to 90\,\% in the
+perception test.
+
+The complete loop worked with the band on the upper arm. Closing the hand,
+or a single finger, inflated the matching chamber, and opening it deflated
+the chamber (Fig.~\ref{fig:montaje}). The pressure followed the closure of
+each finger as in Equation~\eqref{eq:puente}, up to 25\,kPa.
+
+\subsection{Finger Identification and Test of H2}
+\label{sec:h2res}
+% Results of the finger identification test. All numbers come from h2_valores.tex, written by analisis_h2.py.
+\newcommand{\HdosN}{60}
+\newcommand{\HdosX}{58}
+\newcommand{\HdosAcc}{97}
+\newcommand{\HdosLo}{88}
+\newcommand{\HdosHi}{100}
+\newcommand{\HdosP}{$<$0.001}
+\newcommand{\HdosErr}{2}
+\newcommand{\HdosVecinos}{2}
+\newcommand{\HdosAccMin}{92}
+\newcommand{\HdosAccMax}{100}
+\newcommand{\HdosT}{0.7}
+\newcommand{\HdosParticipantes}{5}
+\newcommand{\HdosVeredicto}{accepted}%
+All five participants completed the test. Over \HdosN{} valid
+trials, they named the right finger in \HdosX, or \HdosAcc\,\%, against 25\,\%
+by chance. The 95\,\% confidence interval, the range that most likely
+contains the true accuracy, is \HdosLo--\HdosHi\,\%. The probability of
+reaching this result by chance is $p$~\HdosP. Individual accuracies ranged from
+\HdosAccMin{} to \HdosAccMax\,\% (Table~\ref{tab:identificacion}), and the
+median time from the end of each stimulus, with the finger already open, to the
+answer typed by the experimenter was \HdosT\,s. This is not a reaction time. Both errors named a neighbouring finger
+(Fig.~\ref{fig:confusion}). Even the
+lower end of the confidence interval, \HdosLo\,\%, is far above 25\,\%, so
+H2 is \HdosVeredicto.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\columnwidth]{fig_confusion.pdf}
+\caption{Confusion matrix of all 60 valid trials: finger that closed (rows)
+against the finger named (columns). The diagonal holds the correct
+answers.}
+\label{fig:confusion}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Finger identification without vision, per participant. 95\,\% CI: range that most likely contains the true accuracy. Comfort and clarity rated from 1, worst, to 5, best. $p < 0.001$ against chance (25\,\%) for every participant and for all trials together.}
+\label{tab:identificacion}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Participant & Correct & Accuracy & 95\,\% CI & Comfort & Clarity \\
+\midrule
+P01 & 11/12 & 92\,\% & 62--100\,\% & 5 & 4 \\
+P02 & 12/12 & 100\,\% & 74--100\,\% & 5 & 4 \\
+P03 & 12/12 & 100\,\% & 74--100\,\% & 4 & 4 \\
+P04 & 11/12 & 92\,\% & 62--100\,\% & 5 & 3 \\
+P05 & 12/12 & 100\,\% & 74--100\,\% & 4 & 5 \\
+\midrule
+All trials & 58/60 & 97\,\% & 88--100\,\% & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------
+% RUBRIC: Discussion (15) - with citations, also along the text
+% ---------------------------------------------------------------------
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Design Decisions of This Work}
+\label{sec:decisiones}
+Table~\ref{tab:decisiones} lists the main design decisions of this work,
+why each was taken and what was measured as a result. Together they set
+this system apart from the devices of Table~\ref{tab:comparacion}. The
+fingers use a linkage driven by a lead screw, a type of transmission
+that is preferable when the finger must be durable under high forces and
+accurate~\cite{abdikenov2025}. Commercial prosthetic hands also use
+rigid transmissions. Most move the fingers with four-bar
+linkages~\cite{akhtar2020}, driven by a worm gear in the i-Limb Quantum and the
+VINCENTevolution3~\cite{damerla2021} and in the Ability
+Hand~\cite{akhtar2020}, and by a screw and a nut in the Ottobock Bebionic3
+Hand~\cite{damerla2021}, as in this work. The nut moves along the screw as the
+finger closes, so the motor encoder measures the closure directly. This
+is what allows the band to be driven without fingertip sensors. The
+camera in the bench loop made the calibration possible, because the
+regulators alone missed the target by about 2\,kPa, as much as the
+smallest change felt at 10\,kPa. Finally, none of the multi-site devices
+found in the literature reports the force of every channel, and this work
+does so for all five chambers.
+
+\begin{table*}[t]
+\centering
+\caption{Main design decisions of this work, their reason and their measured effect.}
+\label{tab:decisiones}
+\begin{tabular}{@{}L{4.2cm}L{6.2cm}L{6.0cm}@{}}
+\toprule
+Decision & Reason & Measured effect \\
+\midrule
+Four-bar finger driven by a lead screw and a nut, one gearmotor per finger & Linkages are preferable for fingers that must be durable under high forces~\cite{abdikenov2025}. The nut position follows the finger closure & Closing in 0.69--0.72\,s. Closure read by the encoder, with no added sensor \\
+Band driven by finger closure from the encoder, not by fingertip sensors & No fingertip sensor in this prototype. The encoder already measures the travel of the nut & The pressure followed the closure of each finger up to 25\,kPa \\
+One chamber per finger, five in one strip cast in three moulds & One site on the arm for each finger. Each chamber keeps the size of the tested single chamber & Straight line in all five, nonlinearity 1.9--3.9\,\%. 17--21\,N at 45\,kPa \\
+Camera reading the gauge in the bench loop & The regulators alone missed the target by about 2\,kPa & Pressure error 0.23\,kPa on average \\
+Seven runs per chamber, force calibrated in every channel & No previous multi-site device reports the force of each channel (Table~\ref{tab:comparacion}) & Slope repeats within 0.7--1.3\,\%. H1 accepted in all five chambers \\
+Full loop with the band on the upper arm & Test the whole system, not only the band & Right finger named in 97\,\% of trials (H2) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Calibration of the Band}
+The five chambers follow a straight line and repeat well, which supports
+driving each one with a single calibration equation. The slope $k$ is the
+stable value, while the intercept $b$ moves with the air left in the chamber. In
+practice, the band can be driven with the measured slope of each chamber
+and a zero taken with the band deflated.
+
+The forces are in the range of other soft actuators for touch feedback.
+Scherer \emph{et al.} reported 28\,N at 60\,kPa with one thin inflatable
+actuator~\cite{scherer2025}, about 0.47\,N/kPa, inside the
+0.43--0.57\,N/kPa measured here. Huaroto \emph{et al.} reported 12.5\,N at
+70\,kPa, about 0.18\,N/kPa, with one silicone chamber~\cite{huaroto2019}.
+The watchband actuator made earlier in this laboratory gave about 15\,N at
+600\,kPa~\cite{sekine2019,sekine2020}. The cast chambers give 17--21\,N at
+45\,kPa, about thirteen times less pressure, which makes the pressure source simpler and safer. None of these
+works, nor the multi-site devices of Table~\ref{tab:comparacion}
+\cite{antfolk2012,abd2022,berkovic2022}, calibrates the force
+of every channel, which is the contribution of this work.
+
+The chambers in the band push harder than the single chamber of the
+conceptual phase, with contact areas of 4.3--5.7 against
+3.0--3.5\,cm$^2$, obtained from the slope (1\,N/kPa = 10\,cm$^2$), and the center chamber pushes harder than the edges.
+Both results may be explained by lateral confinement. Inside the band, the
+stiffer base and the neighbouring chambers keep the wall from bulging
+sideways, so more of it presses on the plate, and the center chamber is
+confined on both sides. This explanation was not tested. The lower force of
+chamber~5 compared with chamber~1, both at the edges, is more likely due
+to hand casting and mounting, and was not tested.
+
+The hysteresis, 1.3--1.6\,N, matches the 1.2--1.4\,N of the single chamber
+of the conceptual phase, so it comes from the silicone, not from the band. In chambers~2 and~3, the first run
+gave 0.5--1\,N more force than the following runs. The cause was
+not studied.
+
+One calibration equation per chamber is enough for what a person can feel,
+but it is not exact. A more complex model would make the errors
+smaller, but the person would not feel the difference while they stay
+below the smallest change felt. Hysteresis is the largest error, 2--3\,kPa above
+15\,kPa, and a single line cannot remove it, because it does not know
+whether the pressure is rising or falling. If grasp levels are coded per
+finger, the first improvement would be two lines per chamber, one for
+inflating and one for deflating.
+
+\subsection{Perception of the Feedback}
+Every error stays below the smallest change felt, but the margin is not
+the same everywhere. The errors are almost constant in kPa while the
+smallest change felt grows with pressure, so the margin is smallest at
+10--15\,kPa, where the nonlinearity and the hysteresis reach 73--78\,\%
+of it. Grasp levels should therefore start above about 15\,kPa, or use larger
+steps at the bottom of the range.
+
+Between 10 and 45\,kPa, a person could notice about eight pressure steps.
+Recognizing a level without a reference is harder. With pressure
+actuators, three participants recognized three levels in 92--97\,\% of the
+trials and five levels in only 66--71\,\%~\cite{sekine2019,sekine2020}, and
+three amputees classified three levels with 73\,\%
+accuracy~\cite{scherer2025}. About three levels per
+finger is therefore a realistic target for future work with the band.
+
+The participants told the fingers apart well above chance, and the errors
+followed the pattern seen with other multi-site devices on the arm. The
+index and little fingers, whose chambers sit at the ends of the band, were
+never confused. Both errors named the ring finger when the middle finger
+closed, two neighbouring chambers. With five modules on the upper arm, one per finger, Berkovic
+\emph{et al.} reported an individual-finger accuracy of
+0.72--0.86~\cite{berkovic2022}, and Dosen \emph{et al.} found that errors
+gather between neighbouring channels~\cite{dosen2017}. Abd \emph{et al.}
+limited their armband to three sites because earlier work had found five
+sites hard to tell apart~\cite{abd2022}, and the spatial acuity of touch
+decreases from the hand towards the shoulder~\cite{mancini2014}. Wider spacing
+between the middle chambers is therefore the first design change to test.
+The 97\,\% obtained here comes from five laboratory members, two of whom
+knew the system, tested with the eyes closed. It shows that the band gives
+distinguishable stimuli, not how people with an amputation would identify
+them.
+
+Modality-matched feedback, such as pressure for grasp force, is
+considered more natural and potentially easier to
+understand~\cite{stephensfripp2018}.
+Neural interfaces can restore more natural touch~\cite{raspopovic2021},
+but a band that needs no surgery and no fingertip sensors is easier to
+adopt in a low-cost prosthesis. Feedback improves grasp control even when
+it only signals discrete events~\cite{clemente2016}, shifts the sense of
+ownership towards the prosthesis~\cite{marasco2011} and lowers the mental
+effort of relying on vision alone~\cite{gonzalez2012}. These benefits
+remain to be tested with the band.
+
+\subsection{Limitations}
+This work has the following limitations, grouped by part of the system.
+
+\textit{Band and pressure source.}
+\begin{enumerate}
+\item The band was cast by hand, which adds variation from one chamber to
+the next. The force at 45\,kPa ranged from 17 to 21\,N.
+\item Some air stays in the chambers at 0\,kPa, so the force at rest moves
+from run to run and the zero has to be taken with the band deflated.
+\item The chambers have fixed positions in one strip. Their place on the
+arm was not adapted to the user.
+\item The regulators do not give exactly the pressure they are set to. On
+the bench a camera corrected them, but in the bridge there was no camera,
+and output~2 was left out because it gives less pressure than set.
+\end{enumerate}
+
+\textit{Measurement.}
+\begin{enumerate}\setcounter{enumi}{4}
+\item The force was measured against a rigid plate, not on the skin, and
+the effect of the strap tension when the band is worn was not measured.
+\item The smallest change felt was taken from the forearm~\cite{scherer2025}
+and was not measured on the upper arm with this band.
+\item Only one band was characterized, and only on the output with the
+gauge. The other outputs used the same calibration, and in the bridge their
+pressure was set but not measured.
+\item Only the variation between runs was evaluated. The errors of
+the load cell and the gauge given by their makers were not included, so the
+0.23\,kPa bench error is measured against the camera reading, not against a
+calibrated reference~\cite{gum2008}.
+\end{enumerate}
+
+\textit{Hand and perception test.}
+\begin{enumerate}\setcounter{enumi}{8}
+\item The hand has four fingers and no thumb, and in the test the fingers
+closed one at a time.
+\item The band shows how much each finger is closed, not how hard it
+grasps, because the hand has no fingertip sensors.
+\item The perception test was a pilot test without ethics review, with five
+laboratory members, two of whom knew the system. The hand stayed in view,
+but the participants kept their eyes closed during the test. Most feedback
+studies share this condition, and the benefit of the band when the user
+also looks at the hand remains untested~\cite{sensinger2020}.
+\end{enumerate}
+
+% ---------------------------------------------------------------------
+% RUBRIC: Conclusions (10) - based on literature and results, future work
+% ---------------------------------------------------------------------
+\section{Conclusions and Future Work}
+\label{sec:conclusions}
+To sum up, a low-cost transradial prosthetic hand prototype with four fingers and no
+thumb, and a five-chamber pneumatic band, were designed with the method of
+Pahl and Beitz~\cite{pahl2007}. Every chamber of the band was measured
+seven times on an automated bench. A straight line described every
+chamber, with 0.43--0.57\,N/kPa and 17--21\,N at 45\,kPa, and its errors
+stayed below the smallest pressure change a person can feel. H1 is
+therefore accepted: one calibration equation per chamber is enough to
+drive the band. Unlike previous multi-site pressure devices, every chamber of the
+band is calibrated in force, and the band is driven by the closure of the
+fingers, measured by the encoders of the hand, without fingertip sensors.
+In a pilot test with five laboratory members, the finger that closed was
+named without looking in 97\,\% of the trials, against 25\,\% by chance,
+so H2 is accepted. Both errors were between the middle and ring
+fingers.
+
+Future work follows from the limitations. On the band, the force should
+be measured on the skin with the strap of the worn band, and the smallest
+change felt should be measured on the upper arm with this band. The
+casting of the band can be improved, and other chamber sizes and a wider
+spacing between the middle chambers, where both errors of the pilot
+test occurred, should be compared.
+
+On the feedback, the band could code combinations of fingers or a few
+force levels per finger, not only which finger closed. A second
+calibration equation per chamber, for deflating, would then remove the
+hysteresis, the largest error of the band. Fingertip force
+sensors~\cite{li2025,lesignor2022} would let the band report grasp force
+instead of finger closure. A formal user evaluation, approved by an ethics
+committee and including people with transradial amputation, should test
+level and finger identification with and without
+vision~\cite{sensinger2020}, and the effect of the band on
+grasping~\cite{abd2022,clemente2016}, on the sense of
+ownership~\cite{marasco2011} and on mental effort~\cite{gonzalez2012}.
+
+On the hand, the thumb remains to be designed, better lead screws are
+needed, and a 3D scan of the user's hand would replace the photographic
+measurements. Myoelectric~\cite{fougner2012} or
+force-myography~\cite{cheng2026} control would let the user control the
+hand.
+
+\section*{Acknowledgment}
+The first author thanks Prof. Wenwei Yu for hosting this research stay
+at Chiba University. The authors thank Yuto Tanizaki for the five-channel
+pressure module, its original firmware and his guidance, Mar\'ia Cordero-Alvarado and Thibaut
+Morant for their advice and guidance from their own experience, and all
+the members of the Yu Laboratory at Chiba University for their support
+during this research stay.
+
+\textit{Use of artificial intelligence.} Claude
+(Anthropic)~\cite{claude2026} was used under human direction as a
+programming and writing assistant. It wrote code for the camera reading of
+the pressure gauge, the pressure correction of the bench, the changes to
+the firmware of the pressure module, the control of the fingers and the
+perception test. It also helped with the LaTeX formatting of the document,
+tables and equations. The authors are responsible for the content.
+
+% ---------------------------------------------------------------------
+% RUBRIC: References (10) - at least 50, consistent format (IEEEtran.bst)
+% ---------------------------------------------------------------------
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
+
+\end{document}

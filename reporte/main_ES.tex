@@ -1,0 +1,1066 @@
+% =====================================================================
+% HASA - Reporte final, TRADUCCION DE LECTURA AL ESPANOL
+% Generado a partir de main_overleaf_completo.tex. La version oficial es en ingles.
+% =====================================================================
+\documentclass[conference]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noquoting,es-nodecimaldot,es-tabla]{babel}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{siunitx}
+\usepackage{array}
+\usepackage{placeins}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\textfraction}{0.1}
+\setcounter{topnumber}{3}
+\setcounter{dbltopnumber}{2}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figuras/}}
+\sisetup{per-mode=symbol}
+\renewcommand{\IEEEkeywordsname}{Palabras clave}
+
+% Temporary marker for text still to be written (remove before submitting)
+\newcommand{\pendiente}[1]{\textcolor{red}{[#1]}}
+
+\begin{document}
+
+\title{HASA: actuación háptica con arreglos blandos para\\
+retroalimentación de presión por dedo en una\\
+prótesis de mano transradial de bajo costo\\[4pt]
+{\normalsize\textit{Traducción de lectura. La versión oficial es en inglés.}}}
+
+\author{
+\IEEEauthorblockN{Sergio David Varela Mu\~noz}
+\IEEEauthorblockA{\textit{Escuela de Ingeniería y Ciencias}\\
+\textit{Tecnol\'ogico de Monterrey, Campus Ciudad de M\'exico}\\
+Ciudad de México, México\\
+A01752396@tec.mx}
+\and
+\IEEEauthorblockN{Pablo Eduardo Aguilera Vargas}
+\IEEEauthorblockA{\textit{Escuela de Ingeniería y Ciencias}\\
+\textit{Tecnol\'ogico de Monterrey, Campus Ciudad de M\'exico}\\
+Ciudad de México, México\\
+A01659955@tec.mx}
+\and
+\IEEEauthorblockN{Alejandro Santos D\'iaz}
+\IEEEauthorblockA{\textit{Departamento de Mecatrónica, Escuela de Ingeniería y Ciencias}\\
+\textit{Tecnol\'ogico de Monterrey, Campus Ciudad de M\'exico}\\
+Ciudad de México, México\\
+alejandro.santos@tec.mx}
+\and
+\IEEEauthorblockN{Wenwei Yu}
+\IEEEauthorblockA{\textit{Center for Frontier Medical Engineering}\\
+\textit{Chiba University}\\
+Chiba, Japón\\
+yuwill@faculty.chiba-u.jp}
+}
+
+\maketitle
+
+\begin{abstract}
+La falta de retroalimentación sensorial contribuye al abandono de las
+prótesis mioeléctricas. Este trabajo presenta un prototipo de prótesis de
+mano transradial de bajo costo con cuatro dedos y sin pulgar, y una banda de
+cinco cámaras neumáticas que presiona la parte superior del brazo. Cada cámara se infla
+a medida que su dedo se cierra, según lo miden los encoders de la mano. Ambos se
+diseñaron con el método de Pahl y Beitz. La primera hipótesis plantea
+que una ecuación de calibración por cámara basta para controlar la banda.
+Cada cámara se midió siete veces en un banco automatizado que lee
+la presión real con una cámara de video. Una línea recta describió cada cámara,
+con 0.43--0.57\,N/kPa y 17--21\,N a 45\,kPa, y todos sus errores
+quedaron por debajo del cambio de presión más pequeño que una persona puede sentir, así que la primera
+hipótesis fue aceptada.
+La segunda hipótesis plantea que una persona puede distinguir qué dedo se cerró.
+Fue respaldada en una prueba piloto con cinco miembros del laboratorio, quienes nombraron el dedo
+correcto sin mirar en 58 de 60 ensayos, 97\,\% contra 25\,\% por
+azar.
+Estos resultados sientan la base para una evaluación formal con usuarios.
+\end{abstract}
+
+\begin{IEEEkeywords}
+actuador neumático blando, retroalimentación háptica multicanal, sustitución sensorial,
+caracterización presión--fuerza, diferencia apenas perceptible, prótesis
+transradial
+\end{IEEEkeywords}
+
+\section{Introducción}
+\label{sec:intro}
+
+\subsection{Antecedentes}
+En 2017, 57.7 millones de personas en el mundo vivían con una amputación
+traumática de una extremidad, y cerca de una quinta parte de ellas con la pérdida de una extremidad
+superior~\cite{mcdonald2021}. Los estándares internacionales piden servicios
+de prótesis accesibles~\cite{who2017}. En México, el instituto nacional de
+estadística (INEGI) reporta cerca de 780\,000 personas con una amputación. La mayoría
+de las amputaciones son de la extremidad inferior y causadas por diabetes, y hay más
+de 27\,000 amputaciones nuevas por año. Los proveedores públicos y de beneficencia producen menos de 1500
+prótesis por año, y solo uno de cada diez amputados completa la
+rehabilitación~\cite{anmm2015}.
+
+Las prótesis de extremidad superior se abandonan con frecuencia~\cite{biddiss2007poi}. En una
+encuesta a 242 usuarios, el 39\,\% de los usuarios mioeléctricos rechazó su prótesis.
+Un menor peso fue la principal prioridad de diseño, un menor costo estuvo entre las cinco
+primeras, y la falta de retroalimentación sensorial fue una prioridad para los usuarios de prótesis
+eléctricas~\cite{biddiss2007dart}. Las prótesis comerciales de extremidad superior
+cuestan de 4000 a 75\,000~USD~\cite{ku2019}, y las avanzadas
+de 10\,000 a 20\,000~USD~\cite{mendez2021}. Existen prótesis de bajo costo
+impresas en 3D~\cite{tenkate2017,ku2019}, pero hay poca
+evidencia de su durabilidad y función~\cite{tenkate2017}, y, como
+la mayoría de los dispositivos comerciales, no le devuelven ninguna sensación al usuario.
+
+\subsection{Justificación}
+Los usuarios de prótesis se beneficiarían de la retroalimentación sensorial, sin importar el dispositivo
+o el nivel de amputación~\cite{cordella2016}. Sin ella, el usuario no tiene
+conexión sensorial con la mano. La banda de este trabajo está pensada como un
+puente para devolver parte de esa sensación. Con retroalimentación, la diferencia
+puede ser grande. En una tarea de agarre
+con varios canales de retroalimentación, el éxito llegó a 90.6\,\% con retroalimentación
+háptica y visión, contra 21.9\,\% solo con visión~\cite{abd2022}.
+La retroalimentación a través de la piel es la opción que se ajusta a una prótesis de bajo costo,
+porque las interfaces neurales son invasivas y requieren cirugía~\cite{raspopovic2021,sensinger2020}.
+
+Este trabajo, Haptic Actuation with Soft Arrays (HASA, actuación háptica con arreglos blandos), es parte de un proyecto
+para dar una prótesis transradial de bajo costo a un usuario, un hombre con una
+amputación transradial izquierda. En una encuesta de requisitos al inicio del
+proyecto, no publicada, él puso la función en primer lugar y el peso en segundo. El
+requisito que se tomó de este caso es información de cada dedo entregada
+a la piel del brazo, agregando poco peso y costo.
+
+\subsection{Planteamiento del problema}
+Las cámaras neumáticas blandas pueden presionar la piel con suavidad y a bajo
+costo~\cite{huaroto2019,scherer2025}. Para usar una cámara por dedo, se
+debe conocer la fuerza de cada cámara a cualquier presión, y el usuario debe
+poder distinguir qué cámara está presionando. Por eso este trabajo plantea dos
+preguntas. La primera es si una calibración sencilla puede describir cada cámara de una
+banda de cinco cámaras con errores que la piel no pueda sentir. La segunda es si un usuario puede
+distinguir qué dedo se está cerrando solo con la banda. El objetivo de este trabajo
+es construir una banda de cinco cámaras controlada por los dedos de un prototipo de prótesis
+de mano de bajo costo, y responder ambas preguntas mediante experimentos.
+
+\subsection{Trabajo relacionado y contribución de este trabajo}
+Varios dispositivos ya presionan la piel para dar retroalimentación desde una
+prótesis: bulbos de aire pasivos~\cite{antfolk2012}, cámaras de silicón e
+inflables~\cite{huaroto2019,scherer2025}, brazaletes
+neumáticos~\cite{abd2022} y pequeños motores que presionan la parte superior del
+brazo~\cite{berkovic2022,casini2015}. Los arreglos electrotáctiles pueden alcanzar más
+sitios de la piel, pero usan estimulación eléctrica en lugar de
+presión~\cite{dosen2017}. La Tabla~\ref{tab:comparacion} muestra lo que
+falta. Los estudios de una sola cámara reportan la fuerza de un actuador,
+y los dispositivos de varios sitios reportan resultados de percepción o de tareas sin
+calibrar la fuerza de cada canal.
+
+El laboratorio donde se hizo este trabajo ha estudiado el mismo problema con
+control mioeléctrico y retroalimentación eléctrica~\cite{arieta2005}, retroalimentación
+auditiva~\cite{gonzalez2012}, actuadores neumáticos
+blandos~\cite{kokubu2024,tortos2026} y, en el trabajo de Sekine et
+al., un dispositivo tipo correa de reloj para retroalimentar la fuerza de agarre, colocado en la
+muñeca~\cite{sekine2018robomec,sekine2019} o en el tobillo~\cite{sekine2020}~\cite{sekine2018robomec,sekine2019,sekine2020}. Este trabajo extiende
+esa última línea a cinco cámaras, una por dedo.
+
+A diferencia de trabajos previos, este trabajo calibra la fuerza de cada cámara de
+la banda y controla cada cámara a partir del cierre de su dedo, medido
+por los encoders de la mano, sin sensores en las yemas. Las contribuciones
+son:
+\begin{enumerate}
+\item Un prototipo de prótesis de mano con cuatro dedos, cada uno movido por un
+tornillo de avance cuyo encoder de motor mide el cierre del dedo, y una
+banda de cinco cámaras colada en tres moldes. El pulgar queda fuera del alcance de
+este trabajo.
+\item Un banco automatizado que lee la presión real con una cámara de video y
+la corrige.
+\item La caracterización fuerza--presión de cada cámara, evaluada
+contra el cambio de presión más pequeño que una persona puede sentir (primera hipótesis, H1).
+\item Un puente del cierre del dedo a la presión de la cámara, con una prueba piloto de
+identificación de dedos (segunda hipótesis, H2) en cinco participantes.
+\end{enumerate}
+La Sección~\ref{sec:decisiones} explica las decisiones de diseño detrás de estas
+contribuciones y lo que cambió cada una.
+
+\begin{table*}[t]
+\centering
+\caption{Dispositivos de retroalimentación no invasivos para prótesis de extremidad superior comparados con este trabajo.}
+\label{tab:comparacion}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}p{2.3cm}p{3.4cm}cp{2.6cm}p{3.4cm}p{3.3cm}@{}}
+\toprule
+Trabajo & Actuador & Sitios & Controlado por & Caracterización de fuerza & Resultado de percepción \\
+\midrule
+Antfolk \emph{et al.} \cite{antfolk2012} & Bulbos de silicón pasivos acoplados por aire & 3 & Contacto en la yema & No reportada & 96\,\% de localización (amputados) \\
+Huaroto \emph{et al.} \cite{huaroto2019} & Cámara de silicón (Dragon Skin 30 o RTV-1520) & 1 & Comando de presión & Un actuador: 12.5 N a 70 kPa & Piloto con muestra pequeña \\
+Sekine \emph{et al.} \cite{sekine2018robomec,sekine2019} & Correa de reloj de elastómero impreso & 1 (muñeca) & Niveles de presión preestablecidos & Un actuador: cerca de 15 N a 600 kPa & 97.2\,\% (3 niveles), 71.1\,\% (5 niveles), $n=3$ \\
+Dosen \emph{et al.} \cite{dosen2017} & Electrodos electrotáctiles & 16 & Fuerza de agarre & No aplica & 87\,\% de reconocimiento de nivel (codificación mixta) \\
+Abd \emph{et al.} \cite{abd2022} & Brazalete neumático & 3 & Sensores en las yemas & No reportada por canal & Éxito de agarre 90.6\,\% (háptica + visión) vs. 21.9\,\% (solo visión) \\
+Berkovic \emph{et al.} \cite{berkovic2022} & Módulos de servo y vibración & 5 & Contacto del dedo & Solo desplazamiento & Exactitud por dedo 0.72--0.86 \\
+Scherer \emph{et al.} \cite{scherer2025} & Actuador inflable de poliuretano termoplástico (TPU) & 1 & Comando de presión & Un actuador: 28 N a 60 kPa & JND 7.0 kPa (antebrazo) \\
+\textbf{Este trabajo} & \textbf{Banda de silicón colado, 5 cámaras} & \textbf{5} & \textbf{Cierre del dedo (encoder)} & \textbf{Cada cámara, 7 corridas: 17--21 N a 45 kPa} & \textbf{Identificación de dedos (Sección~\ref{sec:h2res})} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Marco teórico}
+\label{sec:theory}
+
+\subsection{Fuerza bloqueada de una cámara neumática}
+Una cámara blanda presionada contra una superficie fija entrega su \emph{fuerza
+bloqueada}, la medida usual para actuadores hápticos
+blandos~\cite{huaroto2019,scherer2025}. Si el área de contacto entre la
+pared inflada y la superficie fuera constante, la fuerza crecería en
+proporción a la presión:
+\begin{equation}
+F = k\,P + b,
+\label{eq:lineal}
+\end{equation}
+donde $F$ es la fuerza bloqueada en N medida por la celda de carga, $P$ la
+presión en la cámara en kPa, $k$ la pendiente en N/kPa, igual al
+área de contacto (1\,N/kPa = 10\,cm$^2$), y $b$ la fuerza a presión cero
+en N. Es la ecuación de una línea recta, $y = mx + b$, y $k$ y $b$
+se obtienen para cada cámara ajustando una línea a los puntos medidos por
+mínimos cuadrados. El término $b$ existe porque la placa ya presiona la cámara cuando esta se
+monta y la cámara no se vacía por completo.
+
+En la práctica, el silicón es un material no lineal
+(hiperelástico)~\cite{marechal2021}, y la pared se estira al subir la presión,
+así que el área de contacto cambia y la curva puede alejarse de una línea
+recta. Además, el silicón nuevo se ablanda durante sus
+primeras infladas~\cite{mullins1969,diani2009}, y por eso las cámaras se inflan varias veces antes de medir.
+Por último, la fuerza al desinflar es distinta de la fuerza al inflar
+a la misma presión, lo que se conoce como histéresis.
+Por lo tanto, la Ecuación~\eqref{eq:lineal} es un modelo que hay que poner a prueba, y H1 pregunta
+si sus errores son lo bastante pequeños para que el usuario no los note.
+
+\subsection{Percepción de presión en el brazo}
+La presión sostenida sobre la piel se detecta principalmente con mecanorreceptores de adaptación lenta
+tipo~I, receptores de la piel que siguen respondiendo mientras dura la
+presión~\cite{lederman2009}. Presionar el brazo para informar del agarre lleva la
+retroalimentación a otra parte del cuerpo, una forma de sustitución
+sensorial~\cite{bachyrita2003}, pero conserva el mismo tipo de estímulo,
+presión para la fuerza de agarre. A esto se le llama retroalimentación con
+modalidad equivalente~\cite{antfolk2013,stephensfripp2018}.
+El cambio de presión más pequeño que una persona puede notar es la diferencia apenas
+perceptible (JND). Según la ley de Weber, la JND es una fracción fija $W$ de la
+presión que ya se siente, $\Delta P = W\,P$~\cite{scherer2025}. Scherer
+\emph{et al.} midieron una JND de 7.0\,kPa a 35\,kPa en el antebrazo de 14
+personas, y de 7.7\,kPa en el muñón de tres
+amputados~\cite{scherer2025}, lo que da $W = 0.20$ y $0.22$. En otras
+palabras, a 35\,kPa se necesita un cambio de cerca de 7\,kPa para que se note. Este
+trabajo usa $W = 0.20$, el menor de los dos, porque una JND más pequeña es
+más difícil de cumplir para la banda, así que es la opción más estricta. El cambio más pequeño
+que se siente es entonces el 20\,\% de la presión.
+
+La banda se coloca en la parte superior del brazo, sobre el bíceps, porque el socket
+de la prótesis cubre el antebrazo. La agudeza espacial del tacto
+en la piel con vello del brazo disminuye de la mano hacia el
+hombro~\cite{mancini2014}. Si
+la presión sigue la misma tendencia, la JND sobre el bíceps es igual o
+mayor que en el antebrazo, y $W = 0.20$ es la opción más estricta. No
+se encontró ningún estudio que mida la JND de presión en la parte superior del brazo. Para
+vibración, la fracción de Weber se mantiene en cerca de 20\,\% desde el antebrazo hasta la
+parte superior del brazo y el hombro~\cite{pardo2022}, lo que respalda usar la misma
+fracción sobre el bíceps. Esto, y el uso de la misma fracción a todas las presiones, no se
+probaron aquí.
+
+Por seguridad, la banda aplica como máximo 25\,kPa. Esto es cerca de 14 veces
+menos que el umbral de dolor mediano más bajo reportado en~\cite{tomschi2025},
+355\,kPa en la frente. Ese estudio midió cinco sitios (tobillo, rodilla,
+codo, esternón y frente) en 407 hombres sanos, y la frente fue el
+más sensible de ellos. No midió la parte superior del brazo.
+
+\subsection{Incertidumbre de medición}
+Cada cámara se midió siete veces, y su incertidumbre se estimó
+a partir de cuánto cambiaron los resultados de una corrida a la
+siguiente~\cite{gum2008}. No se le sumó la exactitud declarada por los fabricantes de los instrumentos.
+Tres valores muestran qué tan lejos está una cámara de la
+Ecuación~\eqref{eq:lineal}. La repetibilidad es la variación de la pendiente $k$
+entre corridas. La no linealidad es cuánto se dobla la curva: la mayor separación
+entre la curva promedio de inflado y la línea recta ajustada a ella. La histéresis es la mayor diferencia
+entre las curvas de inflado y desinflado a la misma presión. Cada error de
+fuerza se divide entre $k$ para expresarlo en kPa y se compara con la JND,
+$0.20\,P$.
+
+En la prueba de percepción, responder al azar entre cuatro dedos da
+25\,\% de respuestas correctas, el nivel de azar. Una prueba binomial da la
+probabilidad de obtener el resultado observado por azar, y el método de Clopper--Pearson da el rango que probablemente
+contiene la exactitud real, el intervalo de confianza del
+95\,\%~\cite{clopper1934}.
+
+\section{Metodología}
+\label{sec:method}
+
+La mano y la banda se diseñaron con el método de Pahl y
+Beitz~\cite{pahl2007}. Este método reduce el riesgo de los pasos siguientes: un
+principio se comprueba antes de construirlo, y un diseño se comprueba antes de
+fijar sus detalles (Tabla~\ref{tab:diseno}). Después, el prototipo se
+puso a prueba con dos hipótesis.
+
+\begin{table*}[t]
+\centering
+\caption{Fases de diseño según Pahl y Beitz~\cite{pahl2007}.}
+\label{tab:diseno}
+\begin{tabular}{@{}L{2.6cm}L{5.6cm}L{5.6cm}L{3.0cm}@{}}
+\toprule
+Fase & Mano & Banda & Verificación \\
+\midrule
+Clarificación de la tarea & Encuesta al usuario: función primero, peso segundo & Información de cada dedo en la piel del brazo, ligera y de bajo costo & Lista de requisitos \\
+Diseño conceptual & Banco de motorreductores. Cuatro dedos en un arreglo plano para comprobar el mecanismo con tornillo de avance y tuerca & Una cámara colada en un molde de tres partes. Prueba de fuerza en un banco manual & Funcionamiento del principio \\
+Diseño final (configuración) & Longitudes de los dedos y ángulos de los metacarpianos de la mano sana del usuario. Palma que sostiene los cuatro motorreductores & Cinco cámaras en una tira, una por dedo, coladas en tres moldes: base con correa, capa de unión y cámaras. Uniones selladas con Dragon Skin 30 & Ensamble y ajuste \\
+Diseño de detalle & Holgura de las articulaciones reducida & Cámaras de Dragon Skin 10 sobre una base de Dragon Skin 30. Pared de 2\,mm. 45\,kPa en el banco, 25\,kPa en el brazo & H1 en el banco, H2 con usuarios \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Hipótesis}
+\label{sec:hyp}
+\textbf{H1 (banda).} Una ecuación de calibración por cámara basta para
+controlar la banda con errores menores que el cambio de presión más pequeño que una
+persona puede sentir.
+
+\textbf{H2 (sistema).} A través de la banda, una persona puede distinguir sin mirar
+qué dedo de la mano se cerró con más frecuencia que por azar (25\,\%).
+
+\subsection{Mano}
+La mano tiene cuatro dedos: índice, medio, anular y meñique. El pulgar se
+dejó fuera del alcance de este trabajo. Cada dedo es un mecanismo de cuatro barras
+movido por un tornillo de avance y una tuerca (Fig.~\ref{fig:cad}d), un concepto de una
+fase anterior del proyecto. Un motorreductor 75:1 con encoder magnético
+gira el tornillo~\cite{ds_pololu}. Un
+microcontrolador ESP32~\cite{ds_esp32} lee los encoders y decide cómo debe
+moverse cada dedo. Una tarjeta PCA9685~\cite{ds_pca9685} convierte estos comandos
+en señales de modulación por ancho de pulso (PWM), que fijan la velocidad de cada
+motor, y los drivers de puente H DRV8833~\cite{ds_drv8833} entregan la corriente
+del motor en ambos sentidos, para cerrar y abrir el dedo. Con este lazo,
+cada dedo se mueve a la posición deseada.
+
+En la fase conceptual, primero se compararon los motorreductores en un banco por
+umbral de arranque, velocidad y operación simultánea. Después se probaron los cuatro dedos
+en un arreglo plano, sin los ángulos de una palma real, para
+comprobar el mecanismo (Fig.~\ref{fig:mano}a).
+
+Para el diseño final, las longitudes de los dedos y los ángulos entre los
+metacarpianos se tomaron de la mano derecha sana del usuario, estimados a partir de
+fotografías a escala y comprobados con un calibrador vernier. El dedo medio mide
+87.8\,mm del nudillo a la punta, y los dedos índice, anular y meñique
+miden 0.84, 0.93 y 0.71 de esa longitud. Los ángulos entre
+los metacarpianos de dedos vecinos son 10.9$^\circ$, 8.6$^\circ$ y 12.7$^\circ$.
+El modelo de diseño asistido por computadora (CAD) de la mano izquierda se construyó a partir de
+estos valores en espejo, y su dedo medio es 1.3\,\% más largo que el
+medido, para un mejor ajuste visual. La palma se rediseñó para sostener los cuatro motorreductores
+(Fig.~\ref{fig:cad}a--c y Fig.~\ref{fig:mano}b,c).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{render_mano.jpg}
+\caption{Render del modelo CAD de la mano izquierda. (a) Vista isométrica. (b) Vista
+frontal. (c) Vista posterior. (d) Mecanismo del dedo: motorreductor, tornillo de avance, tuerca y
+mecanismo de barras.}
+\label{fig:cad}
+\end{figure*}
+
+En la fase de detalle se redujo la holgura de las articulaciones. Las piezas se
+imprimieron en 3D solo para el prototipo, y el dispositivo final no está pensado para
+fabricarse en plástico impreso.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{foto_mano.jpg}
+\caption{Mano. (a) Fase conceptual: cuatro dedos en un arreglo plano. (b)
+Mano final, vista frontal. (c) Vista posterior.}
+\label{fig:mano}
+\end{figure}
+
+\subsection{Banda de cinco cámaras}
+En la fase conceptual, se colaron cámaras individuales en un molde impreso de tres
+partes y se probaron en un banco manual, con la presión fijada a mano y leída
+a ojo en un manómetro con divisiones de 10\,kPa. La fuerza creció con la presión,
+pero leer el manómetro a ojo era demasiado burdo para calibrar la cámara. Esto
+llevó al banco automatizado de la Sección~\ref{sec:banco}. El molde pasó
+por varias versiones hasta que la pared de la cámara llegó a 2\,mm
+(Fig.~\ref{fig:camara}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{foto_camara.jpg}
+\caption{Banda. (a) CAD del molde de tres partes. (b) Cámara individual colada
+con la versión 13 del molde. (c) Banda de cinco cámaras, un tubo por cámara.}
+\label{fig:camara}
+\end{figure}
+
+Para el diseño final, el molde de la banda repite esta cavidad cinco veces en una
+tira, una cámara por dedo (Fig.~\ref{fig:camara}c). Cada cámara conserva
+el tamaño de la cámara individual. La banda se coló en tres moldes: una base
+que sostiene la correa, una capa intermedia que une la base con
+las cámaras, y la capa con las cinco cámaras. Las cámaras se cuelan en un silicón suave,
+Dragon Skin 10, sobre una base de uno más rígido, Dragon Skin
+30~\cite{ds_dragonskin} (Tabla~\ref{tab:equipo}). Una capa de Dragon Skin 30 colada
+sobre la unión sella cada cámara. Tres cámaras quedaron selladas al primer
+intento, y las otras dos se reabrieron y se volvieron a sellar. El puerto del tubo se rompió
+por encima de 60\,kPa, así que el límite del banco se fijó en 45\,kPa. En el brazo, la banda
+se limita a 25\,kPa, con un límite por software de 30\,kPa. No se usaron
+presiones más altas en el brazo porque el regulador no siempre da la
+presión fijada (Tabla~\ref{tab:fuente}), y un pico de presión podría romper una
+cámara. Se coloca en la
+parte superior del brazo izquierdo, sobre el bíceps.
+
+\begin{table}[t]
+\centering
+\caption{Materiales y equipo.}
+\label{tab:equipo}
+\begin{tabular}{@{}p{2.4cm}p{5.4cm}@{}}
+\toprule
+Elemento & Especificación \\
+\midrule
+Silicón de las cámaras & Dragon Skin 10 Medium, Shore 10A, suave \cite{ds_dragonskin} \\
+Silicón de la base & Dragon Skin 30, Shore 30A, más rígido \cite{ds_dragonskin} \\
+Motor del dedo & Motorreductor Pololu de 6\,V, 75:1, con encoder, que gira un tornillo de avance \cite{ds_pololu} \\
+Controlador de la mano & Microcontrolador ESP32, lee los encoders \cite{ds_esp32} \\
+Driver PWM & PCA9685, señales PWM para la velocidad del motor \cite{ds_pca9685} \\
+Drivers de motor & Puentes H DRV8833, corriente del motor en ambos sentidos \cite{ds_drv8833} \\
+Fuente de presión & Cinco reguladores proporcionales que comparten un tanque de aire \\
+Lectura de presión & Manómetro analógico leído por una webcam \\
+Sensor de fuerza & Celda de carga USX10-H10 bajo una placa rígida \\
+Adquisición de datos & PowerLab 8/35, 1 kHz \cite{ds_powerlab} \\
+Análisis & Python (NumPy, pandas, matplotlib) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table*}[t]
+\centering
+\caption{Problemas de la fuente de presión y del montaje, y cómo se manejó cada uno.}
+\label{tab:fuente}
+\begin{tabular}{@{}cL{3.3cm}L{3.6cm}L{4.6cm}L{3.6cm}@{}}
+\toprule
+Núm. & Problema & Magnitud & Qué se hizo & Efecto que queda en los resultados \\
+\midrule
+1 & El regulador no da la presión fijada & cerca de $\pm$2 kPa & Una cámara de video lee la presión real y el programa corrige el ajuste & 0.23 kPa en promedio (máx. 0.83 kPa) \\
+2 & Compresor rellenando el tanque & cada 48--52 s, durante 5--6 s. La fuerza oscila 0.6--1.9 N & Se quitaron de cada escalón los segundos de rellenado (31\,\% del tiempo registrado). 65 de los 525 escalones (12\,\%) se marcaron por tener muy pocos datos limpios & Sin los escalones marcados, $k$ cambia $\leq$ 2.5\,\% y la fuerza a 45 kPa, $F_{45}$, $\leq$ 0.06 N \\
+3 & Aire que queda en la cámara a 0 kPa (el módulo no puede vaciarla) & hasta 6 kPa. El cero se mueve de $-0.55$ a $+0.87$ N & Cada corrida se desplazó para que su cero coincida con la mediana de las siete corridas & Pendiente sin cambio (varía 0.7--1.3\,\%) \\
+4 & Cámara 4 montada con más presión & +1.15 N & Curva bajada 1.15 N & Se reporta como estimación \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Banco de caracterización automatizado}
+\label{sec:banco}
+La cámara empuja contra una placa fija y nivelada sobre una celda de carga,
+USX10-H10, que mide su fuerza bloqueada, el mismo tipo de prueba usado
+en~\cite{huaroto2019}. Un sistema de
+adquisición de datos, PowerLab 8/35 de ADInstruments, registra esta fuerza a
+1\,kHz~\cite{ds_powerlab} (Fig.~\ref{fig:banco}). La presión viene de un
+módulo de cinco canales con un regulador proporcional por salida y un
+tanque de aire compartido.
+
+Los reguladores no dan exactamente la presión a la que se ajustan. A baja
+presión no responden, y el mismo ajuste da unos kPa más o
+menos según si la presión está subiendo o bajando. Por eso una webcam
+lee el manómetro, y el programa ajusta el valor fijado
+hasta que el manómetro muestra el objetivo. Esta lectura de la cámara es también la presión
+usada en el análisis. Cada escalón de presión empieza después de un rellenado del compresor,
+así que cada escalón inicia con la misma presión en el tanque. Un programa propio en Python
+ejecuta todo el protocolo, guarda un archivo por corrida y calcula los resultados.
+La Tabla~\ref{tab:fuente} enumera los problemas de la fuente de presión y cómo
+se manejó cada uno.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{foto_banco.jpg}
+\caption{Banco de caracterización automatizado. (a) Vista general. (b) Webcam frente
+al manómetro. (c) Cámara sobre la celda de carga. (d) Programa del
+banco.}
+\label{fig:banco}
+\end{figure}
+
+\subsection{Protocolo de caracterización y análisis}
+Las cinco cámaras siguieron el mismo protocolo (Tabla~\ref{tab:protocolo}),
+una a la vez y siempre en la salida con el manómetro y la cámara de video. La prueba
+de H1 tiene 35 corridas, siete por cámara, con cerca de 8.4\,h de registro y
+525 escalones de presión.
+
+\begin{table}[!ht]
+\centering
+\caption{Protocolo de caracterización, ejecutado en este orden en cada cámara.}
+\label{tab:protocolo}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lL{1.5cm}L{4.0cm}L{1.4cm}@{}}
+\toprule
+Bloque & Nombre & Qué se hace & Duración \\
+\midrule
+B1 & Revisión de fugas & Cámara mantenida a 45 kPa. Una caída de fuerza revela una fuga. & 60 s \\
+B2 & Preciclado & Presión subida de 0 a 45 kPa y bajada de nuevo, 5 veces, para ablandar el silicón nuevo. No se analiza. & 5 $\times$ 30 s \\
+B3 & Carga y descarga & Presión subida de 10 a 45 kPa y bajada de nuevo a 10 kPa en escalones de 5 kPa (15 escalones). Cada escalón empieza después de un rellenado del compresor. Se repite 7 veces. & 7 $\times$ cerca de 14 min \\
+B4 & Revisión de sostenimiento & Cámara mantenida a 30 kPa. & 120 s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La fuerza de cada escalón es la media de todas sus muestras, lo que promedia
+el ruido de la celda de carga, sin los segundos perturbados por un rellenado del
+compresor. Se grafica contra la presión leída por la cámara de video,
+no contra la presión fijada, para que el error de presión que queda no
+sesgue la pendiente. Para cada corrida, se ajusta una línea recta, Ecuación~\eqref{eq:lineal},
+a la rama de inflado. La pendiente $k$ se reporta como la media
+de las siete corridas, y su repetibilidad como su coeficiente de
+variación.
+
+Como el módulo no puede vaciar las cámaras, algo de aire queda dentro a
+0\,kPa y mueve la ordenada al origen $b$ de una corrida a otra. Por eso cada corrida se
+desplaza para que su ordenada al origen coincida con la mediana de las siete corridas. Esto
+mueve toda la línea hacia arriba o hacia abajo, así que la pendiente no cambia. La cámara~4 se montó con más presión que
+las demás, y su curva se bajó 1.15\,N, la diferencia entre su
+ordenada al origen mediana y la media de las otras cuatro. Esta corrección es una
+estimación. La histéresis es la mayor diferencia entre las curvas medias de desinflado
+y de inflado a la misma presión. La no linealidad es la mayor
+distancia entre la curva media de inflado y su línea ajustada, dividida entre
+la fuerza a 45\,kPa.
+
+H1 se acepta si, en cada cámara y en cada escalón de 10 a
+40\,kPa, cuatro errores quedan por debajo de la JND, $0.20\,P$. Los cuatro errores son
+la histéresis, la no linealidad, la desviación estándar de la fuerza
+entre las siete corridas y el error de presión del banco. A 45\,kPa la
+curva empieza a regresar, así que no hay histéresis que comparar. Cada
+error de fuerza se convierte a kPa dividiéndolo entre $k$. Ninguna norma establece
+qué tan pequeños deben ser estos errores para llamar lineal a un actuador. Aquí, la
+ecuación de calibración se considera suficientemente buena cuando sus errores son demasiado
+pequeños para sentirse.
+
+Los cuatro errores actúan sobre la misma cámara al mismo tiempo, así que la persona
+siente su total, no cada uno por separado. Como comprobación adicional, también se
+sumaron en cada cámara de dos maneras. Como vienen de
+fuentes independientes, rara vez llegan a su máximo al mismo tiempo, así que
+su total se estima como la raíz cuadrada de la suma de sus cuadrados
+(RSS), la regla usual para incertidumbres no correlacionadas~\cite{gum2008}. El peor caso es su suma simple, como si los
+cuatro llegaran a su máximo en la misma dirección a la vez.
+
+\subsection{Puente del cierre del dedo a la presión de la cámara}
+Un programa propio lee la posición de cada dedo desde su encoder, la
+convierte en un cierre $c$ entre 0, abierto, y 1, cerrado, y fija la
+presión de la cámara de ese dedo en
+\begin{equation}
+P = 25\,\mathrm{kPa} \cdot c .
+\label{eq:puente}
+\end{equation}
+Los dedos índice, medio, anular y meñique usan las salidas 5, 4, 3 y 1 del
+módulo de presión. La salida 2 no se usa porque su regulador da menos
+presión de la que se le fija. Todos los dedos usan la misma ecuación, así que las
+cámaras reciben presiones iguales, no fuerzas iguales. Fuerzas iguales necesitarían
+la calibración de cada cámara de H1, que no se aplicó en esta
+primera prueba. La banda se controla solo con la mano, sin sensores en las
+yemas de los dedos (Fig.~\ref{fig:montaje}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{foto_montaje.jpg}
+\caption{Montaje mano--banda. (a) Sistema completo: (1) mano, (2) controlador
+de la mano, (3) módulo de presión de cinco canales, (4) banda de cinco cámaras,
+(5) manómetro y (6) interfaz de prueba. (b) Banda en la parte superior del brazo.}
+\label{fig:montaje}
+\end{figure*}
+
+\FloatBarrier
+\subsection{Prueba de identificación de dedos}
+H2 se probó con cinco miembros del laboratorio, una sesión cada uno,
+identificados solo con un código. Dos de ellos ya conocían el sistema.
+Todos dieron consentimiento informado verbal. La prueba no es invasiva, usa como máximo
+25\,kPa, muy por debajo del umbral de dolor~\cite{tomschi2025}, y no registra
+datos personales. No fue revisada por un comité de ética, así que se
+reporta como prueba piloto, y una evaluación formal con usuarios necesitaría esa aprobación.
+
+La prueba se hizo con una interfaz de prueba propia y siguió cinco pasos.
+\begin{enumerate}
+\item \emph{Preparación.} La banda se colocó sobre el bíceps izquierdo. La mano
+quedó a la vista del participante, así que solo se ocultó cerrando los
+ojos durante la prueba.
+\item \emph{Familiarización.} Con los ojos abiertos, se cerraron los dedos
+del índice al meñique mientras sus nombres aparecían en la pantalla. Esta
+ronda podía repetirse hasta que el participante estuviera listo.
+\item \emph{Prueba.} Con los ojos cerrados, cada dedo se cerró tres
+veces, 12 ensayos en total, en tres bloques de cuatro. Cada bloque tenía cada
+dedo una vez en orden aleatorio, y ningún dedo aparecía dos veces seguidas en el
+orden planeado. A los participantes no se les informó de esta regla. En cada ensayo, un dedo
+se cerró al 90\,\%, cerca de 22\,kPa en su cámara, se mantuvo cerrado 1.5\,s
+y se abrió. Se usó 90\,\% en lugar de 100\,\% porque el dedo índice podía atorarse
+al final de su carrera.
+\item \emph{Respuesta.} Después de cada ensayo, el participante nombró el dedo o
+respondió ``nada'', y podía pedir que se repitiera el ensayo. Si un rellenado empezaba durante un ensayo,
+el ensayo se marcaba como inválido y se repetía al final, lo que podía poner el
+mismo dedo dos veces seguidas.
+\item \emph{Calificación.} Con los ojos abiertos, el participante calificó la comodidad
+de la banda y qué tan claramente se podían distinguir los dedos, ambas de 1,
+peor, a 5, mejor.
+\end{enumerate}
+
+La proporción de respuestas correctas se comparó con el azar, 25\,\%, para cada
+participante y para todos los ensayos juntos. Una prueba binomial da la
+probabilidad de obtener tantas respuestas correctas por azar. El intervalo de confianza
+del 95\,\%, el rango que con mayor probabilidad contiene la proporción real de
+respuestas correctas, se calculó con el método exacto de
+Clopper--Pearson~\cite{clopper1934}. H2 se acepta si el extremo inferior del intervalo
+para todos los ensayos juntos está por encima de 25\,\%. Una matriz de confusión, una tabla del
+dedo que se cerró contra el dedo que se nombró, muestra si los
+errores ocurren entre dedos vecinos.
+
+\section{Resultados}
+\label{sec:results}
+
+\subsection{Verificación conceptual}
+\label{sec:concepto}
+Los prototipos de una sola cámara confirmaron el principio. Se colaron cuatro cámaras
+y tres quedaron selladas. En el banco manual, las tres cámaras selladas
+siguieron una línea recta entre 10 y 45\,kPa, con pendientes de
+0.30--0.35\,N/kPa y un área de contacto de 3.0--3.5\,cm$^2$. Cada corrida
+siguió una línea recta con $R^2 = 0.992$--$0.999$, y una sola línea para todas
+las corridas juntas dio $R^2 = 0.972$ en 56 escalones de presión. Su mayor histéresis fue de 1.2--1.4\,N.
+Una cámara llevada a la falla se mantuvo lineal hasta 55\,kPa y se rompió por encima de
+60\,kPa en la unión con el tubo, mientras que la pared y la unión del sellado quedaron intactas.
+Esto fijó el límite de trabajo de 45\,kPa. Del lado de la mano, el dedo índice
+movió su tuerca 17.6\,mm a cerca de 12\,mm/s con control de posición,
+lo que validó el mecanismo antes de construir la palma.
+
+\subsection{Control de presión del banco}
+De aquí en adelante, los resultados vienen del banco automatizado y de la
+banda de cinco cámaras. Con la cámara de video, la presión media de cada escalón quedó a 0.23\,kPa de
+su objetivo en promedio, 0.21--0.27\,kPa por cámara y 0.83\,kPa como máximo,
+contra cerca de $\pm$2\,kPa solo con los reguladores
+(Tabla~\ref{tab:fuente}). La Fig.~\ref{fig:control} muestra una corrida completa:
+la presión se estabiliza en cada escalón en pocos segundos, tanto al
+inflar como al desinflar.
+
+Cada 48--52\,s el compresor rellenaba el tanque y hacía oscilar la fuerza durante
+unos segundos. Esos segundos se dejaron fuera del promedio de cada escalón. En
+65 de los 525 escalones quedó muy poco tiempo sin perturbación, así que estos escalones
+se marcaron como menos confiables. Quitarlos cambia la pendiente $k$ como
+máximo 2.5\,\% y la fuerza a 45\,kPa como máximo 0.06\,N, así que los resultados
+no dependen de ellos. En las revisiones de fuga y de sostenimiento, bloques B1 y B4,
+las cinco cámaras mantuvieron su presión objetivo y ninguna perdió su sellado.
+Como el regulador sigue alimentando aire, estas revisiones detectan un sellado roto
+pero no una fuga lenta.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_control_presion.pdf}
+\caption{Presión durante una corrida de la cámara 3: presión objetivo (rojo) y
+presión leída por la cámara de video (azul).}
+\label{fig:control}
+\end{figure}
+
+\subsection{Respuesta fuerza--presión de las cinco cámaras}
+Las cinco cámaras completaron el protocolo. La fuerza sigue una línea
+recta en cada cámara (Fig.~\ref{fig:fuerza}a), con una no linealidad de
+1.9--3.9\,\% de la fuerza a 45\,kPa (Tabla~\ref{tab:resultados}). La
+pendiente es el valor más repetible y varía solo 0.7--1.3\,\% entre
+las siete corridas de cada cámara. La fuerza a 45\,kPa tiene una desviación estándar de 0.13--0.53\,N en
+las siete corridas. En las cámaras~2 y~3, la
+primera corrida dio 0.5--1\,N más de fuerza que las corridas siguientes.
+
+La fuerza a 45\,kPa difiere entre cámaras
+(Fig.~\ref{fig:fuerza}b). La cámara del centro empuja más, 21.0\,N, y
+las cámaras de las orillas empujan menos, 19.4\,N la cámara~1 y 17.0\,N la
+cámara~5. La cámara~5 también tiene la pendiente más baja, 0.43\,N/kPa. Esto puede venir
+de la posición de cada cámara en la banda o de diferencias en el
+colado. La causa no se estudió.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_fuerza_presion.pdf}
+\caption{Respuesta fuerza--presión de las cinco cámaras. (a) Fuerza al
+inflar, media de siete corridas. (b) Fuerza a 45\,kPa según la posición en la
+banda.}
+\label{fig:fuerza}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{Caracterización de las cinco cámaras. $F_{45}$: fuerza a 45\,kPa, media $\pm$ desviación estándar de siete corridas.}
+\label{tab:resultados}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}clccccc@{}}
+\toprule
+Cám. & Posición & $k$ & Var. de $k$ & $F_{45}$ & No lin. & Hist. \\
+ & & (N/kPa) & (\%) & (N) & (\%) & (N) \\
+\midrule
+1 & orilla & 0.519 & 1.1 & 19.4 $\pm$ 0.24 & 1.9 & 1.52 \\
+2 & interior & 0.540 & 0.8 & 19.8 $\pm$ 0.28 & 2.7 & 1.50 \\
+3 & centro & 0.569 & 1.3 & 21.0 $\pm$ 0.53 & 3.9 & 1.59 \\
+4 & interior & 0.531 & 1.3 & 20.1 $\pm$ 0.43 & 3.3 & 1.31 \\
+5 & orilla & 0.428 & 0.7 & 17.0 $\pm$ 0.13 & 2.6 & 1.32 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Histéresis y prueba de H1}
+A la misma presión, cada cámara empuja menos al desinflar que al
+inflar (Fig.~\ref{fig:histeresis}). La mayor diferencia es de
+1.31--1.59\,N, o como máximo 3.1\,kPa de presión equivalente, en la cámara~5 a
+30\,kPa. En kPa, la histéresis se mantiene casi constante por encima de 15\,kPa, mientras
+que el cambio más pequeño que se siente crece con la presión (Fig.~\ref{fig:histeresis},
+último panel).
+
+La Tabla~\ref{tab:errores} compara, a cada presión, el mayor error de
+las cinco cámaras con el cambio más pequeño que se siente. Sus últimos tres renglones
+dividen un error entre el cambio más pequeño que se siente, así que un valor menor que 1 significa que
+el error no se puede sentir. El margen es menor a 10\,kPa, donde la
+no linealidad llega a 1.6\,kPa contra 2.0\,kPa, porque la cámara apenas
+empezó a presionar la placa. La desviación
+estándar entre las siete corridas, como máximo 0.73\,kPa, y el error de presión del banco, 0.23\,kPa, son
+menores.
+
+Esto significa que cada error queda por debajo del cambio más pequeño que se siente, a cada
+presión y en cada cámara. H1 se acepta: una ecuación de calibración
+por cámara, $F = kP + b$, con sus propios $k$ y $b$, basta para controlar la
+banda. Esto significa que la banda da una retroalimentación de presión correcta. Una persona no puede sentir la
+diferencia entre la fuerza que da cada cámara y la fuerza que
+predice su ecuación.
+
+El resultado también se cumple cuando se combinan los cuatro errores. El error
+combinado (RSS) queda por debajo del cambio más pequeño que se siente en cada cámara, con
+el menor margen a 10\,kPa (0.86, cámara~3). Incluso en el peor caso,
+con los cuatro errores sumados, queda por debajo a partir de 15\,kPa y lo supera
+solo a 10\,kPa, en tres de las cinco cámaras. Dos condiciones limitan este
+resultado. El cambio más pequeño que se siente viene del
+antebrazo~\cite{scherer2025}, y la fuerza se midió contra una placa
+rígida, no sobre la piel.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_histeresis.pdf}
+\caption{Histéresis de las cinco cámaras. Primeros cinco paneles: fuerza al
+inflar (azul) y al desinflar (rojo). Último panel: histéresis de cada
+cámara contra el cambio más pequeño que se siente (línea negra).}
+\label{fig:histeresis}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{Mayores errores de la banda contra el cambio más pequeño que se siente (kPa).}
+\label{tab:errores}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Presión (kPa) & 10 & 15 & 20 & 25 & 30 & 35 & 40 \\
+\midrule
+Cambio mínimo sentido ($0.20\,P$) & 2.0 & 3.0 & 4.0 & 5.0 & 6.0 & 7.0 & 8.0 \\
+Histéresis & 0.84 & 2.2 & 2.3 & 2.5 & 3.1 & 2.9 & 2.4 \\
+No linealidad & 1.6 & 0.33 & 0.87 & 1.1 & 0.73 & 0.34 & 0.35 \\
+DE entre 7 corridas & 0.36 & 0.40 & 0.32 & 0.34 & 0.55 & 0.57 & 0.73 \\
+Error de presión banco & 0.23 & 0.23 & 0.23 & 0.23 & 0.23 & 0.23 & 0.23 \\
+\midrule
+Mayor error $\div$ cambio mín. & 0.78 & 0.73 & 0.58 & 0.50 & 0.51 & 0.42 & 0.30 \\
+RSS de errores $\div$ cambio mín. & 0.86 & 0.74 & 0.63 & 0.54 & 0.52 & 0.43 & 0.31 \\
+Suma de errores $\div$ cambio mín. & 1.35 & 0.98 & 0.93 & 0.81 & 0.69 & 0.55 & 0.40 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Mano y lazo mano--banda}
+Los cuatro dedos abren y cierran en la palma de configuración final. En 15--21 ciclos
+por dedo, cerrar de 10 a 90\,\% tomó 0.69--0.72\,s, y abrir tomó
+0.60--0.69\,s. Aparecieron dos problemas. Los tornillos de avance metálicos disponibles tienen
+una rosca irregular y un extremo liso de 2\,mm, así que la tuerca se detiene antes del
+final de su carrera, y la tuerca del índice se atoró una vez durante cerca de 78\,s. Los
+tornillos además están pegados a los ejes de los motores, y pueden aflojarse después de bloqueos
+repetidos. Por estas razones, los dedos se cerraron al 90\,\% en la
+prueba de percepción.
+
+El lazo completo funcionó con la banda en la parte superior del brazo. Cerrar la mano,
+o un solo dedo, infló la cámara correspondiente, y abrirlo desinfló
+la cámara (Fig.~\ref{fig:montaje}). La presión siguió el cierre de
+cada dedo como en la Ecuación~\eqref{eq:puente}, hasta 25\,kPa.
+
+\subsection{Identificación de dedos y prueba de H2}
+\label{sec:h2res}
+% Results of the finger identification test. All numbers come from h2_valores.tex, written by analisis_h2.py.
+\newcommand{\HdosN}{60}
+\newcommand{\HdosX}{58}
+\newcommand{\HdosAcc}{97}
+\newcommand{\HdosLo}{88}
+\newcommand{\HdosHi}{100}
+\newcommand{\HdosP}{$<$0.001}
+\newcommand{\HdosErr}{2}
+\newcommand{\HdosVecinos}{2}
+\newcommand{\HdosAccMin}{92}
+\newcommand{\HdosAccMax}{100}
+\newcommand{\HdosT}{0.7}
+\newcommand{\HdosParticipantes}{5}
+\newcommand{\HdosVeredicto}{aceptada}%
+Los cinco participantes completaron la prueba. En \HdosN{} ensayos
+válidos, nombraron el dedo correcto en \HdosX, o \HdosAcc\,\%, contra 25\,\%
+por azar. El intervalo de confianza del 95\,\%, el rango que con mayor probabilidad
+contiene la exactitud real, es \HdosLo--\HdosHi\,\%. La probabilidad de
+llegar a este resultado por azar es $p$~\HdosP. Las exactitudes individuales fueron de
+\HdosAccMin{} a \HdosAccMax\,\% (Tabla~\ref{tab:identificacion}), y la
+mediana del tiempo desde el final de cada estímulo, con el dedo ya abierto, hasta la
+respuesta tecleada por el experimentador fue \HdosT\,s. No es un tiempo de reacción. Ambos errores nombraron un dedo vecino
+(Fig.~\ref{fig:confusion}). Incluso el
+extremo inferior del intervalo de confianza, \HdosLo\,\%, está muy por encima de 25\,\%, así que
+H2 es \HdosVeredicto.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\columnwidth]{fig_confusion.pdf}
+\caption{Matriz de confusión de los 60 ensayos válidos: dedo que se cerró (renglones)
+contra el dedo nombrado (columnas). La diagonal contiene las respuestas
+correctas.}
+\label{fig:confusion}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Identificación de dedos sin visión, por participante. IC 95\,\%: rango que con mayor probabilidad contiene la exactitud real. Comodidad y claridad calificadas de 1, peor, a 5, mejor. $p < 0.001$ contra el azar (25\,\%) para cada participante y para todos los ensayos juntos.}
+\label{tab:identificacion}
+\footnotesize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Participante & Aciertos & Exactitud & IC 95\,\% & Comodidad & Claridad \\
+\midrule
+P01 & 11/12 & 92\,\% & 62--100\,\% & 5 & 4 \\
+P02 & 12/12 & 100\,\% & 74--100\,\% & 5 & 4 \\
+P03 & 12/12 & 100\,\% & 74--100\,\% & 4 & 4 \\
+P04 & 11/12 & 92\,\% & 62--100\,\% & 5 & 3 \\
+P05 & 12/12 & 100\,\% & 74--100\,\% & 4 & 5 \\
+\midrule
+Todos los ensayos & 58/60 & 97\,\% & 88--100\,\% & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discusión}
+\label{sec:discussion}
+
+\subsection{Decisiones de diseño de este trabajo}
+\label{sec:decisiones}
+La Tabla~\ref{tab:decisiones} enumera las principales decisiones de diseño de este trabajo,
+por qué se tomó cada una y qué se midió como resultado. En conjunto, distinguen
+este sistema de los dispositivos de la Tabla~\ref{tab:comparacion}. Los
+dedos usan un mecanismo de barras movido por un tornillo de avance, un tipo de transmisión
+que es preferible cuando el dedo debe ser durable bajo fuerzas altas y
+preciso~\cite{abdikenov2025}. Las prótesis de mano comerciales también usan
+transmisiones rígidas. La mayoría mueve los dedos con mecanismos de cuatro
+barras~\cite{akhtar2020}, accionados por un tornillo sinfín en la i-Limb Quantum y la
+VINCENTevolution3~\cite{damerla2021} y en la Ability
+Hand~\cite{akhtar2020}, y por un tornillo y una tuerca en la Ottobock Bebionic3
+Hand~\cite{damerla2021}, como en este trabajo. La tuerca se desplaza a lo largo del tornillo a medida que el
+dedo se cierra, así que el encoder del motor mide el cierre directamente. Esto
+es lo que permite controlar la banda sin sensores en las yemas. La
+cámara de video en el lazo del banco hizo posible la calibración, porque los
+reguladores solos fallaban el objetivo por cerca de 2\,kPa, tanto como el
+cambio más pequeño que se siente a 10\,kPa. Por último, ninguno de los dispositivos de varios sitios
+encontrados en la literatura reporta la fuerza de cada canal, y este trabajo
+lo hace para las cinco cámaras.
+
+\begin{table*}[t]
+\centering
+\caption{Principales decisiones de diseño de este trabajo, su razón y su efecto medido.}
+\label{tab:decisiones}
+\begin{tabular}{@{}L{4.2cm}L{6.2cm}L{6.0cm}@{}}
+\toprule
+Decisión & Razón & Efecto medido \\
+\midrule
+Dedo de cuatro barras movido por un tornillo de avance y una tuerca, un motorreductor por dedo & Los mecanismos de barras son preferibles para dedos que deben ser durables bajo fuerzas altas~\cite{abdikenov2025}. La posición de la tuerca sigue el cierre del dedo & Cierre en 0.69--0.72\,s. Cierre leído por el encoder, sin sensor adicional \\
+Banda controlada por el cierre del dedo desde el encoder, no por sensores en las yemas & No hay sensor en las yemas en este prototipo. El encoder ya mide el recorrido de la tuerca & La presión siguió el cierre de cada dedo hasta 25\,kPa \\
+Una cámara por dedo, cinco en una tira colada en tres moldes & Un sitio en el brazo para cada dedo. Cada cámara conserva el tamaño de la cámara individual probada & Línea recta en las cinco, no linealidad 1.9--3.9\,\%. 17--21\,N a 45\,kPa \\
+Cámara de video que lee el manómetro en el lazo del banco & Los reguladores solos fallaban el objetivo por cerca de 2\,kPa & Error de presión de 0.23\,kPa en promedio \\
+Siete corridas por cámara, fuerza calibrada en cada canal & Ningún dispositivo previo de varios sitios reporta la fuerza de cada canal (Tabla~\ref{tab:comparacion}) & La pendiente se repite dentro de 0.7--1.3\,\%. H1 aceptada en las cinco cámaras \\
+Lazo completo con la banda en la parte superior del brazo & Probar todo el sistema, no solo la banda & Dedo correcto nombrado en 97\,\% de los ensayos (H2) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Calibración de la banda}
+Las cinco cámaras siguen una línea recta y se repiten bien, lo que respalda
+controlar cada una con una sola ecuación de calibración. La pendiente $k$ es el
+valor estable, mientras que la ordenada al origen $b$ se mueve con el aire que queda en la cámara. En
+la práctica, la banda puede controlarse con la pendiente medida de cada cámara
+y un cero tomado con la banda desinflada.
+
+Las fuerzas están en el rango de otros actuadores blandos para retroalimentación táctil.
+Scherer \emph{et al.} reportaron 28\,N a 60\,kPa con un actuador inflable
+delgado~\cite{scherer2025}, cerca de 0.47\,N/kPa, dentro de los
+0.43--0.57\,N/kPa medidos aquí. Huaroto \emph{et al.} reportaron 12.5\,N a
+70\,kPa, cerca de 0.18\,N/kPa, con una cámara de silicón~\cite{huaroto2019}.
+El actuador tipo correa de reloj hecho antes en este laboratorio dio cerca de 15\,N a
+600\,kPa~\cite{sekine2019,sekine2020}. Las cámaras coladas dan 17--21\,N a
+45\,kPa, cerca de trece veces menos presión, lo que hace la fuente de presión más simple y más segura. Ninguno de estos
+trabajos, ni los dispositivos de varios sitios de la Tabla~\ref{tab:comparacion}
+\cite{antfolk2012,abd2022,berkovic2022}, calibra la fuerza
+de cada canal, que es la contribución de este trabajo.
+
+Las cámaras en la banda empujan más que la cámara individual de la
+fase conceptual, con áreas de contacto de 4.3--5.7 contra
+3.0--3.5\,cm$^2$, obtenidas de la pendiente (1\,N/kPa = 10\,cm$^2$), y la cámara del centro empuja más que las de las orillas.
+Ambos resultados podrían explicarse por el confinamiento lateral. Dentro de la banda, la
+base más rígida y las cámaras vecinas impiden que la pared se abombe
+hacia los lados, así que una mayor parte de ella presiona la placa, y la cámara del centro está
+confinada por ambos lados. Esta explicación no se probó. La menor fuerza de la
+cámara~5 comparada con la cámara~1, ambas en las orillas, se debe más probablemente
+al colado a mano y al montaje, y no se probó.
+
+La histéresis, 1.3--1.6\,N, coincide con los 1.2--1.4\,N de la cámara individual
+de la fase conceptual, así que viene del silicón, no de la banda. En las cámaras~2 y~3, la primera corrida
+dio 0.5--1\,N más de fuerza que las corridas siguientes. La causa no
+se estudió.
+
+Una ecuación de calibración por cámara basta para lo que una persona puede sentir,
+pero no es exacta. Un modelo más complejo haría los errores
+más pequeños, pero la persona no sentiría la diferencia mientras se mantengan
+por debajo del cambio más pequeño que se siente. La histéresis es el mayor error, 2--3\,kPa por encima de
+15\,kPa, y una sola línea no puede eliminarla, porque no sabe
+si la presión está subiendo o bajando. Si se codifican niveles de agarre por
+dedo, la primera mejora serían dos líneas por cámara, una para
+inflar y otra para desinflar.
+
+\subsection{Percepción de la retroalimentación}
+Cada error queda por debajo del cambio más pequeño que se siente, pero el margen no es
+el mismo en todas partes. Los errores son casi constantes en kPa mientras que el
+cambio más pequeño que se siente crece con la presión, así que el margen es menor a
+10--15\,kPa, donde la no linealidad y la histéresis llegan al 73--78\,\%
+de él. Por lo tanto, los niveles de agarre deberían empezar por encima de cerca de 15\,kPa, o usar escalones
+más grandes en la parte baja del rango.
+
+Entre 10 y 45\,kPa, una persona podría notar cerca de ocho escalones de presión.
+Reconocer un nivel sin una referencia es más difícil. Con actuadores de
+presión, tres participantes reconocieron tres niveles en 92--97\,\% de los
+ensayos y cinco niveles en solo 66--71\,\%~\cite{sekine2019,sekine2020}, y
+tres amputados clasificaron tres niveles con 73\,\% de
+exactitud~\cite{scherer2025}. Por lo tanto, cerca de tres niveles por
+dedo es una meta realista para trabajo futuro con la banda.
+
+Los participantes distinguieron los dedos muy por encima del azar, y los errores
+siguieron el patrón visto con otros dispositivos de varios sitios en el brazo. Los
+dedos índice y meñique, cuyas cámaras están en los extremos de la banda,
+nunca se confundieron. Ambos errores nombraron el dedo anular cuando se cerró el dedo medio,
+dos cámaras vecinas. Con cinco módulos en la parte superior del brazo, uno por dedo, Berkovic
+\emph{et al.} reportaron una exactitud por dedo individual de
+0.72--0.86~\cite{berkovic2022}, y Dosen \emph{et al.} encontraron que los errores
+se agrupan entre canales vecinos~\cite{dosen2017}. Abd \emph{et al.}
+limitaron su brazalete a tres sitios porque trabajos anteriores habían encontrado que cinco
+sitios eran difíciles de distinguir~\cite{abd2022}, y la agudeza espacial del tacto
+disminuye de la mano hacia el hombro~\cite{mancini2014}. Por lo tanto, una mayor separación
+entre las cámaras del medio es el primer cambio de diseño que hay que probar.
+El 97\,\% obtenido aquí viene de cinco miembros del laboratorio, dos de los cuales
+conocían el sistema, probados con los ojos cerrados. Muestra que la banda da
+estímulos distinguibles, no cómo los identificarían personas con una
+amputación.
+
+La retroalimentación con modalidad equivalente, como presión para la fuerza de agarre, se
+considera más natural y potencialmente más fácil de
+entender~\cite{stephensfripp2018}.
+Las interfaces neurales pueden restaurar un tacto más natural~\cite{raspopovic2021},
+pero una banda que no necesita cirugía ni sensores en las yemas es más fácil de
+adoptar en una prótesis de bajo costo. La retroalimentación mejora el control del agarre incluso cuando
+solo señala eventos discretos~\cite{clemente2016}, desplaza la sensación de
+pertenencia hacia la prótesis~\cite{marasco2011} y reduce el esfuerzo mental
+de depender solo de la visión~\cite{gonzalez2012}. Estos beneficios
+quedan por probarse con la banda.
+
+\subsection{Limitaciones}
+Este trabajo tiene las siguientes limitaciones, agrupadas por parte del sistema.
+
+\textit{Banda y fuente de presión.}
+\begin{enumerate}
+\item La banda se coló a mano, lo que agrega variación de una cámara a
+la siguiente. La fuerza a 45\,kPa fue de 17 a 21\,N.
+\item Algo de aire queda en las cámaras a 0\,kPa, así que la fuerza en reposo se mueve
+de una corrida a otra y el cero tiene que tomarse con la banda desinflada.
+\item Las cámaras tienen posiciones fijas en una tira. Su lugar en el
+brazo no se adaptó al usuario.
+\item Los reguladores no dan exactamente la presión a la que se ajustan. En
+el banco una cámara de video los corrigió, pero en el puente no hubo cámara,
+y la salida~2 se dejó fuera porque da menos presión de la fijada.
+\end{enumerate}
+
+\textit{Medición.}
+\begin{enumerate}\setcounter{enumi}{4}
+\item La fuerza se midió contra una placa rígida, no sobre la piel, y
+no se midió el efecto de la tensión de la correa cuando se lleva puesta la banda.
+\item El cambio más pequeño que se siente se tomó del antebrazo~\cite{scherer2025}
+y no se midió en la parte superior del brazo con esta banda.
+\item Solo se caracterizó una banda, y solo en la salida con el
+manómetro. Las otras salidas usaron la misma calibración, y en el puente su
+presión se fijó pero no se midió.
+\item Solo se evaluó la variación entre corridas. No se incluyeron los errores de
+la celda de carga y del manómetro dados por sus fabricantes, así que el
+error del banco de 0.23\,kPa está medido contra la lectura de la cámara de video, no contra una
+referencia calibrada~\cite{gum2008}.
+\end{enumerate}
+
+\textit{Mano y prueba de percepción.}
+\begin{enumerate}\setcounter{enumi}{8}
+\item La mano tiene cuatro dedos y no tiene pulgar, y en la prueba los dedos
+se cerraron uno a la vez.
+\item La banda muestra cuánto se cierra cada dedo, no con cuánta fuerza
+agarra, porque la mano no tiene sensores en las yemas.
+\item La prueba de percepción fue una prueba piloto sin revisión de ética, con cinco
+miembros del laboratorio, dos de los cuales conocían el sistema. La mano quedó a la vista,
+pero los participantes mantuvieron los ojos cerrados durante la prueba. La mayoría de los estudios de
+retroalimentación comparten esta condición, y el beneficio de la banda cuando el usuario
+también mira la mano sigue sin probarse~\cite{sensinger2020}.
+\end{enumerate}
+
+\section{Conclusiones y trabajo futuro}
+\label{sec:conclusions}
+En resumen, se diseñaron con el método de
+Pahl y Beitz~\cite{pahl2007} un prototipo de prótesis de mano transradial de bajo costo con cuatro dedos y sin
+pulgar, y una banda neumática de cinco cámaras. Cada cámara de la banda se midió
+siete veces en un banco automatizado. Una línea recta describió cada
+cámara, con 0.43--0.57\,N/kPa y 17--21\,N a 45\,kPa, y sus errores
+quedaron por debajo del cambio de presión más pequeño que una persona puede sentir. Por lo tanto, H1
+se acepta: una ecuación de calibración por cámara basta para
+controlar la banda. A diferencia de los dispositivos de presión de varios sitios anteriores, cada cámara de la
+banda está calibrada en fuerza, y la banda se controla con el cierre de los
+dedos, medido por los encoders de la mano, sin sensores en las yemas.
+En una prueba piloto con cinco miembros del laboratorio, el dedo que se cerró se
+nombró sin mirar en 97\,\% de los ensayos, contra 25\,\% por azar,
+así que H2 se acepta. Ambos errores fueron entre los dedos medio y
+anular.
+
+El trabajo futuro se desprende de las limitaciones. En la banda, la fuerza debería
+medirse sobre la piel con la correa de la banda puesta, y el cambio más pequeño
+que se siente debería medirse en la parte superior del brazo con esta banda. El
+colado de la banda puede mejorarse, y deberían compararse otros tamaños de cámara y una mayor
+separación entre las cámaras del medio, donde ocurrieron los dos errores de la prueba
+piloto.
+
+En la retroalimentación, la banda podría codificar combinaciones de dedos o unos pocos
+niveles de fuerza por dedo, no solo qué dedo se cerró. Una segunda
+ecuación de calibración por cámara, para el desinflado, eliminaría entonces la
+histéresis, el mayor error de la banda. Sensores de fuerza en las
+yemas~\cite{li2025,lesignor2022} permitirían que la banda informara la fuerza de agarre
+en lugar del cierre del dedo. Una evaluación formal con usuarios, aprobada por un comité
+de ética y que incluya personas con amputación transradial, debería probar
+la identificación de niveles y de dedos con y sin
+visión~\cite{sensinger2020}, y el efecto de la banda en el
+agarre~\cite{abd2022,clemente2016}, en la sensación de
+pertenencia~\cite{marasco2011} y en el esfuerzo mental~\cite{gonzalez2012}.
+
+En la mano, falta diseñar el pulgar, se necesitan mejores tornillos de avance,
+y un escaneo 3D de la mano del usuario reemplazaría las mediciones
+fotográficas. Un control mioeléctrico~\cite{fougner2012} o de
+miografía de fuerza~\cite{cheng2026} permitiría al usuario controlar la
+mano.
+
+\section*{Agradecimientos}
+El primer autor agradece al Prof. Wenwei Yu por recibir esta estancia de investigación
+en la Universidad de Chiba. Los autores agradecen a Yuto Tanizaki por el módulo de presión
+de cinco canales, su firmware original y su orientación, a Mar\'ia Cordero-Alvarado y a Thibaut
+Morant por sus consejos y orientación a partir de su propia experiencia, y a todos
+los miembros del Yu Laboratory de la Universidad de Chiba por su apoyo
+durante esta estancia de investigación.
+
+\textit{Uso de inteligencia artificial.} Claude
+(Anthropic)~\cite{claude2026} se usó bajo dirección humana como
+asistente de programación y de redacción. Escribió código para la lectura con cámara de video
+del manómetro, la corrección de presión del banco, los cambios al
+firmware del módulo de presión, el control de los dedos y la
+prueba de percepción. También ayudó con el formato en LaTeX del documento,
+las tablas y las ecuaciones. Los autores son responsables del contenido.
+
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
+
+\end{document}

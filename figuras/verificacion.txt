@@ -1,0 +1,44 @@
+  Error combinado por camara, peor camara (RSS / escalon): 10:0.86, 15:0.74, 20:0.63, 25:0.54, 30:0.52, 35:0.43, 40:0.31
+  Peor caso suma / escalon: 10:1.35, 15:0.98, 20:0.93, 25:0.81, 30:0.69, 35:0.55, 40:0.40
+  Margen por presion (peor error / escalon): 10:0.78, 15:0.73, 20:0.58, 25:0.50, 30:0.51, 35:0.42, 40:0.30
+  Peor error total: 3.08 kPa a 30 kPa; SD entre corridas max 0.93 kPa
+  Fuente de presion: recarga cada 48-52 s, 5.1-5.9 s, amplitud 0.55-1.89 N; excluido 30.6% del tiempo; 65/525 escalones marcados; sensibilidad k<=2.5% F45<=0.06 N; P a 0 kPa [np.float64(6.0), np.float64(3.7), np.float64(1.1), np.float64(-1.8), np.float64(0.1)]; cero -0.55..+0.87 N
+  Tiempos de dedos (cierres, cierre s, apertura s): {'Indice': ('15', '0.70', '0.64'), 'Medio': ('19', '0.72', '0.60'), 'Anular': ('21', '0.70', '0.69'), 'Menique': ('20', '0.69', '0.68')}
+VERIFICACION contra Evidence 3 (Tabla 5)        ahora | Ev3
+  Ch1 F45        19.434 |  19.400  OK
+  Ch1 k           0.519 |   0.519  OK
+  Ch1 k var %     1.068 |   1.100  OK
+  Ch1 hist max    1.518 |   1.520  OK
+  Ch1 no lin %    1.948 |   1.900  OK
+  Ch2 F45        19.846 |  19.900  OK
+  Ch2 k           0.540 |   0.540  OK
+  Ch2 k var %     0.843 |   0.800  OK
+  Ch2 hist max    1.500 |   1.500  OK
+  Ch2 no lin %    2.689 |   2.700  OK
+  Ch3 F45        21.008 |  21.000  OK
+  Ch3 k           0.569 |   0.569  OK
+  Ch3 k var %     1.279 |   1.300  OK
+  Ch3 hist max    1.586 |   1.590  OK
+  Ch3 no lin %    3.854 |   3.900  OK
+  Ch4 F45        20.121 |  20.100  OK
+  Ch4 k           0.531 |   0.531  OK
+  Ch4 k var %     1.298 |   1.300  OK
+  Ch4 hist max    1.307 |   1.310  OK
+  Ch4 no lin %    3.251 |   3.300  OK
+  Ch5 F45        16.999 |  17.000  OK
+  Ch5 k           0.428 |   0.428  OK
+  Ch5 k var %     0.729 |   0.700  OK
+  Ch5 hist max    1.318 |   1.320  OK
+  Ch5 no lin %    2.641 |   2.600  OK
+  Error de presion del banco, definicion de Ev3 (media | max) por camara:
+    Ch1  0.27 | 0.73 kPa   (Ev3: 0.27 | 0.73)
+    Ch2  0.21 | 0.83 kPa
+    Ch3  0.21 | 0.53 kPa
+    Ch4  0.22 | 0.63 kPa
+    Ch5  0.23 | 0.60 kPa
+    5 camaras: media 0.23 kPa, max 0.83 kPa
+  Ch1 histeresis por escalon (kPa): 10:0.2, 15:2.0, 20:1.8, 25:2.3, 30:2.6, 35:2.9, 40:2.4
+  Ch2 histeresis por escalon (kPa): 10:0.6, 15:2.2, 20:2.0, 25:2.5, 30:2.4, 35:2.8, 40:2.0
+  Ch3 histeresis por escalon (kPa): 10:0.6, 15:1.8, 20:2.3, 25:2.3, 30:2.8, 35:2.4, 40:2.0
+  Ch4 histeresis por escalon (kPa): 10:0.8, 15:2.0, 20:2.0, 25:2.1, 30:2.5, 35:2.2, 40:1.8
+  Ch5 histeresis por escalon (kPa): 10:0.4, 15:1.9, 20:2.2, 25:2.2, 30:3.1, 35:2.5, 40:1.7
